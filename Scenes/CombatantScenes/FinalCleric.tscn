@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://binyddd1xthh1"]
+
+[ext_resource type="Texture2D" uid="uid://ccoynyq5atdyu" path="res://Sprites/FinalCleric-Sheet.png" id="1_v7qyg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlxql"]
+atlas = ExtResource("1_v7qyg")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tubi"]
+atlas = ExtResource("1_v7qyg")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0a8b"]
+atlas = ExtResource("1_v7qyg")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqyy6"]
+atlas = ExtResource("1_v7qyg")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4g30"]
+atlas = ExtResource("1_v7qyg")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u1her"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlxql")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tubi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0a8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqyy6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4g30")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[node name="Knight" type="Node2D" unique_id=1073877458]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=90073939]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_u1her")
+animation = &"attack"
+autoplay = "idle"

@@ -1,12 +1,50 @@
 [gd_resource type="Resource" script_class="AttackResource" format=3 uid="uid://cqev4u2wl5hc1"]
 
+[ext_resource type="Texture2D" uid="uid://bhusf77xu4v0q" path="res://Sprites/Singe-Sheet.png" id="1_jiwft"]
 [ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_xq8il"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fa3l4"]
+atlas = ExtResource("1_jiwft")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3it16"]
+atlas = ExtResource("1_jiwft")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4koc"]
+atlas = ExtResource("1_jiwft")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tns3t"]
+atlas = ExtResource("1_jiwft")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fqd80"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fa3l4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3it16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4koc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tns3t")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
 
 [resource]
 script = ExtResource("1_xq8il")
 name = "Singe"
-damage = 5
-crit_bonus = 2
-mana_cost = 3
+damage = 4
+mana_cost = 2
 attack_type = 1
+fx_frames = SubResource("SpriteFrames_fqd80")
+no_projectile = true
 metadata/_custom_type_script = "uid://cc7krldh2c0lj"

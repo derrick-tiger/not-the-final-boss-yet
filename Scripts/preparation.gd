@@ -36,8 +36,11 @@ func type_text(text_label : Label, text: String) -> Tween:
 	_tween.tween_property(text_label, "visible_characters", total_chars, duration)
 	return _tween
 
+var track = preload("res://Audio/DwarvenMine.mp3")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	MusicManager.change_music(track)
 	gold_label.text = str(PlayerData.gold)
 	setup()
 	await get_tree().create_timer(1).timeout
@@ -52,7 +55,7 @@ func _ready() -> void:
 
 func setup():
 	if len(PlayerData.defenses) < PlayerData.defense_plots:
-		PlayerData.defenses.resize(PlayerData.defense_plots-len(PlayerData.defenses))
+		PlayerData.defenses.resize(PlayerData.defense_plots)
 	for i in PlayerData.unlocked_defenses:
 		var new_button = defense_button.instantiate()
 		hotbar.add_child(new_button)
@@ -66,7 +69,7 @@ func setup():
 			existing_defense = PlayerData.defenses[i] 
 		new_plot.setup(existing_defense,true,self,i)
 	gold_room.position = Vector2(-133+(PlayerData.defense_plots+1)*256,0)
-	path.scale = Vector2(12*PlayerData.defense_plots,1)
+	path.scale = Vector2((PlayerData.defense_plots+1)*8,1)
 	path.position = Vector2((gold_room.position.x-133)/2,0)
 	camera.max_x = gold_room.position.x + 200
 
@@ -80,7 +83,7 @@ func equip_defense(defense:DefenseData):
 		selected_defense = defense
 
 func confirm_building(node:Node2D,id):
-	if selected_defense == null or PlayerData.defenses[id] == selected_defense:return
+	if selected_defense == null or PlayerData.defenses[id] != null:return
 	if PlayerData.spend_gold(selected_defense.cost):
 		gold_label.text = str(PlayerData.gold)
 		node.set_defense(selected_defense)

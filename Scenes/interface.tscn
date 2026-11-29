@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://cpecnhrbm4e5o" path="res://Scenes/item_button.tscn" id="4_hbxki"]
 [ext_resource type="Texture2D" uid="uid://bw0cuicmuy8jv" path="res://Images/Action2.png" id="4_uwsgx"]
 [ext_resource type="Texture2D" uid="uid://dhkjdg5vx1cy5" path="res://Images/Action3.png" id="5_r04jc"]
+[ext_resource type="PackedScene" uid="uid://t2lplpw8hc8w" path="res://Scenes/member_display.tscn" id="5_yn1bv"]
+[ext_resource type="Texture2D" uid="uid://c6ul5xsnsncvw" path="res://Images/options.png" id="6_aq0n2"]
 [ext_resource type="Texture2D" uid="uid://c3imp032svst5" path="res://Images/Action4.png" id="6_hbxki"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
@@ -15,6 +17,21 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yn1bv"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smfos"]
+bg_color = Color(0.7882353, 0.7882353, 0.7882353, 0)
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6udp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34vf0"]
+bg_color = Color(0.7882353, 0.7882353, 0.7882353, 0)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -54,6 +71,50 @@ script = ExtResource("1_75fju")
 subaction_button = ExtResource("2_uwsgx")
 target_button = ExtResource("3_r04jc")
 inventory_button = ExtResource("4_hbxki")
+member_display = ExtResource("5_yn1bv")
+
+[node name="PartyPanel" type="NinePatchRect" parent="." unique_id=1675783786]
+visible = false
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -55.0
+offset_top = 11.0
+offset_right = 57.0
+offset_bottom = 156.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_j00uw")
+region_rect = Rect2(0, 0, 28, 30)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PartyPanel" unique_id=474770675]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 104.0
+offset_bottom = 125.0
+
+[node name="PartyClose" type="Button" parent="PartyPanel" unique_id=1361873520]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.99100006
+anchor_right = 0.99100006
+offset_left = -7.9920044
+offset_top = 1.0
+offset_right = 0.0079956055
+offset_bottom = 9.0
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yn1bv")
+text = "X"
 
 [node name="InventoryPanel" type="NinePatchRect" parent="." unique_id=1759356011]
 visible = false
@@ -100,6 +161,15 @@ patch_margin_right = 2
 patch_margin_bottom = 4
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
+
+[node name="InfoLabel" type="Label" parent="InventoryPanel/InfoPanel" unique_id=752819468]
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 0
+offset_left = 6.0
+offset_top = 3.3439941
+offset_right = 106.0
+offset_bottom = 23.343994
+theme_override_font_sizes/font_size = 4
 
 [node name="Label" type="Label" parent="InventoryPanel" unique_id=1288230203]
 layout_mode = 1
@@ -202,6 +272,27 @@ patch_margin_bottom = 4
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
+[node name="PartyButton" type="Button" parent="Panel/Panel3" unique_id=1347111885]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 26.0
+offset_bottom = 26.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_smfos")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6udp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_34vf0")
+icon = ExtResource("6_aq0n2")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="Panel/Panel3/PartyButton" unique_id=1199543484]
+layout_mode = 0
+offset_top = 17.0
+offset_right = 19.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 6
+text = "Party"
+horizontal_alignment = 1
+
 [node name="Actions" type="HFlowContainer" parent="Panel" unique_id=1958788401]
 visible = false
 layout_mode = 1
@@ -236,27 +327,6 @@ theme_override_font_sizes/font_size = 5
 text = "Attack"
 horizontal_alignment = 1
 
-[node name="Item" type="Button" parent="Panel/Actions" unique_id=2107720310]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_hbxki")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_r04jc")
-theme_override_styles/hover = SubResource("StyleBoxFlat_uwsgx")
-icon = ExtResource("4_uwsgx")
-icon_alignment = 1
-
-[node name="Label" type="Label" parent="Panel/Actions/Item" unique_id=895815834]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.83900005
-anchor_right = 0.5
-anchor_bottom = 0.83900005
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 5
-text = "Item"
-horizontal_alignment = 1
-
 [node name="Defend" type="Button" parent="Panel/Actions" unique_id=1419580779]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
@@ -276,6 +346,27 @@ anchor_bottom = 0.83900005
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 5
 text = "Defend"
+horizontal_alignment = 1
+
+[node name="Item" type="Button" parent="Panel/Actions" unique_id=2107720310]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_hbxki")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_r04jc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uwsgx")
+icon = ExtResource("4_uwsgx")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="Panel/Actions/Item" unique_id=895815834]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.83900005
+anchor_right = 0.5
+anchor_bottom = 0.83900005
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 5
+text = "Item"
 horizontal_alignment = 1
 
 [node name="Observe" type="Button" parent="Panel/Actions" unique_id=251282921]
@@ -302,8 +393,9 @@ horizontal_alignment = 1
 [node name="DisplayLabel" type="Label" parent="Panel" unique_id=622411667]
 layout_mode = 0
 offset_left = 6.0
-offset_top = -7.0
+offset_top = -8.0
 offset_right = 52.0
+offset_bottom = -1.0
 theme_override_font_sizes/font_size = 6
 text = "Select action"
 
@@ -383,10 +475,12 @@ offset_bottom = 8.0
 theme_override_font_sizes/font_size = 6
 text = "Mana : 10/10"
 
+[connection signal="pressed" from="PartyPanel/PartyClose" to="." method="_on_party_close_pressed"]
 [connection signal="pressed" from="InventoryPanel/InventoryClose" to="." method="_on_inventory_close_pressed"]
+[connection signal="pressed" from="Panel/Panel3/PartyButton" to="." method="_on_party_button_pressed"]
 [connection signal="pressed" from="Panel/Actions/Attack" to="." method="_on_attack_pressed"]
-[connection signal="pressed" from="Panel/Actions/Item" to="." method="_on_item_pressed"]
 [connection signal="pressed" from="Panel/Actions/Defend" to="." method="_on_defend_pressed"]
+[connection signal="pressed" from="Panel/Actions/Item" to="." method="_on_item_pressed"]
 [connection signal="pressed" from="Panel/Actions/Observe" to="." method="_on_observe_pressed"]
 [connection signal="pressed" from="Panel/Attacks/Return" to="." method="_on_return_pressed"]
 [connection signal="pressed" from="Panel/Attacks/Return" to="Panel/Attacks/Return" method="_on_pressed"]

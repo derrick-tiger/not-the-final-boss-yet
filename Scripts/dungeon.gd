@@ -68,12 +68,13 @@ func setup():
 		new_plot.setup(existing_defense,false,self,i)
 		defense_nodes.append(new_plot)
 	gold_room.position = Vector2(-133+(PlayerData.defense_plots+1)*256,0)
-	path.scale = Vector2(12*PlayerData.defense_plots,1)
+	path.scale = Vector2((PlayerData.defense_plots+1)*8,1)
 	path.position = Vector2((gold_room.position.x-133)/2,0)
+	var ind = 0
 	for i in PlayerData.current_enemies:
 		var new_adventurer = AnimatedSprite2D.new()
 		add_child(new_adventurer)
-		new_adventurer.position = entrance.position + Vector2(len(adventurers)*-10,-16)
+		new_adventurer.position = entrance.position + Vector2(len(adventurers)*-20,-16)
 		new_adventurer.sprite_frames = i.simplified_frames
 		new_adventurer.play("idle")
 		var new_shadow = Sprite2D.new()
@@ -83,16 +84,24 @@ func setup():
 		new_adventurer.add_child(new_shadow)
 		adventurers.append(new_adventurer)
 		adventurer_res.append(i)
+		distanced_moved.append(ind*-24)
+		ind += 1
+		adventurer_max_index += 1
 
 var move_speed : float = 45
 var x_cap : float = 256
 
-var distanced_moved : float = 0
+var distanced_moved : Array[float]
 var moving : bool = false
 
 var defense_index : int = 0
 
-func finished_step():
+var adventurer_max_index = -1
+var adventurer_index = 0
+
+var last_defense
+
+func finished_step(ind):
 	if defense_index == PlayerData.defense_plots:
 		idle_all()
 		await  get_tree().create_timer(1).timeout
@@ -100,10 +109,15 @@ func finished_step():
 		return
 	if PlayerData.defenses[defense_index] != null:
 		idle_all()
-		defense_nodes[defense_index].activate_trap(adventurer_res[0])
+		last_defense = defense_nodes[defense_index]
+		defense_nodes[defense_index].activate_trap(adventurer_res[ind])
 	else:
 		moving = true
+	if adventurer_index == adventurer_max_index:
 		defense_index += 1
+		adventurer_index = 0
+	else:
+		adventurer_index += 1
 	
 func display_damage(victim,damage,defense):
 	result_panel.visible = true
@@ -118,11 +132,10 @@ var awaiting_cont : bool = false
 func confirm_cont():
 	awaiting_cont = false
 	moving = true
-	defense_nodes[defense_index].deactivate()
+	last_defense.deactivate()
 	move_all()
 	cont_label.visible = false
 	result_panel.visible = false
-	defense_index += 1
 
 func _unhandled_input(event: InputEvent) -> void:
 	if awaiting_cont == false : return
@@ -142,12 +155,18 @@ func set_position_all(x):
 
 func _physics_process(delta: float) -> void:
 	if moving == false : return
-	distanced_moved += delta*move_speed
+	var count = 0
+	for i in distanced_moved:
+		distanced_moved[count] += delta*move_speed
+		count += 1
 	if camera.position.x < gold_room.position.x:
 		camera.position += Vector2(delta*move_speed,0)
 	set_position_all(delta*move_speed)
-	if distanced_moved >= x_cap:
-		moving = false
-		finished_moving.emit()
-		finished_step()
-		distanced_moved -= 256
+	var ind : int = 0
+	for i in distanced_moved:
+		if i >= x_cap:
+			moving = false
+			finished_moving.emit()
+			finished_step(ind)
+			distanced_moved[ind] -= 256
+		ind += 1

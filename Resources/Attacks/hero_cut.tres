@@ -43,7 +43,6 @@ animations = [{
 script = ExtResource("2_8bc0v")
 name = "Hero cut"
 damage = 2
-crit_bonus = 2
 mana_cost = 1
 fx_frames = SubResource("SpriteFrames_sv7pb")
 metadata/_custom_type_script = "uid://cc7krldh2c0lj"

@@ -6,6 +6,7 @@ var current_enemies : Array[CombatantResource]
 var next_evolution : Array[String]
 var atk_bonus : int = 0
 var def_bonus : int = 0
+var res_bonus : int = 0
 var allies : Array[CombatantResource]
 
 var defenses : Array[DefenseData]

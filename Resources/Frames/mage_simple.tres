@@ -1,0 +1,33 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cs3frtso78d38"]
+
+[ext_resource type="Texture2D" uid="uid://bghhwrwnrauf2" path="res://Sprites/SimplifiedMage-Sheet.png" id="1_mr7l8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3ty7"]
+atlas = ExtResource("1_mr7l8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpf8t"]
+atlas = ExtResource("1_mr7l8")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3ty7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3ty7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpf8t")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 3.0
+}]

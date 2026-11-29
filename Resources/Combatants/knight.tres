@@ -9,7 +9,8 @@
 [resource]
 script = ExtResource("4_qfemj")
 max_health = 10
-combatant_name = "Knight"
+level = 3
+combatant_name = "Arthur"
 is_enemy = true
 attacks = Array[ExtResource("1_03gcf")]([ExtResource("2_cu8qt")])
 scene = "uid://bbm1rlxbm6dac"

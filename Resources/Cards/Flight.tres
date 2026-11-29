@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b3o2eg81nptk6"]
+
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="1_mqjf3"]
+[ext_resource type="Resource" uid="uid://b2uy4xdrfxb2h" path="res://Resources/Combatants/flying_slime.tres" id="2_mqjf3"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="3_2q1yb"]
+[ext_resource type="Texture2D" uid="uid://ykek44g8v1td" path="res://Images/Flight.png" id="3_ve1is"]
+[ext_resource type="Resource" uid="uid://myn4ihjfhc2o" path="res://Resources/Attacks/wingbeat.tres" id="5_mqjf3"]
+[ext_resource type="Script" uid="uid://bkxejnuqbv8vr" path="res://card_data.gd" id="5_uquks"]
+
+[resource]
+script = ExtResource("5_uquks")
+card_image = ExtResource("3_ve1is")
+card_name = "Flight"
+slime = ExtResource("2_mqjf3")
+moves = Array[ExtResource("3_2q1yb")]([ExtResource("5_mqjf3")])
+atk_bonus = 2
+evolutions = Array[String](["uid://d0iv5c6363omf"])
+ally_list = Array[ExtResource("1_mqjf3")]([ExtResource("2_mqjf3"), ExtResource("2_mqjf3")])
+metadata/_custom_type_script = "uid://bkxejnuqbv8vr"

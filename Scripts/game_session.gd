@@ -14,6 +14,8 @@ extends Node
 
 @export var enemy_waves : Array[EnemyWaveData]
 
+@export var starting_wave : int = 0
+
 @export var starting_allies : Array[CombatantResource]
 
 func _ready() -> void:
@@ -25,5 +27,5 @@ func _ready() -> void:
 	PlayerData.gold = starting_gold
 	PlayerData.inventory = starting_inventory
 	PlayerData.enemy_evolution = enemy_waves
-	PlayerData.current_enemies = enemy_waves[0].wave
+	PlayerData.current_enemies = enemy_waves[starting_wave].wave
 	PlayerData.allies = starting_allies

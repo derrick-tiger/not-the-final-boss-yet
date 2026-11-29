@@ -1,0 +1,33 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://e3xenn6i07to"]
+
+[ext_resource type="Texture2D" uid="uid://c0nrmwcuecg68" path="res://Sprites/simplifiedCleric-Sheet.png" id="1_xnwcv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igwfw"]
+atlas = ExtResource("1_xnwcv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awmm1"]
+atlas = ExtResource("1_xnwcv")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igwfw")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igwfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awmm1")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 3.0
+}]

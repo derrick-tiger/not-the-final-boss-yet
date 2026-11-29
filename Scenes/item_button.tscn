@@ -22,4 +22,5 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_57qmd")
 alignment = 0
 script = ExtResource("1_t3hyk")
 
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

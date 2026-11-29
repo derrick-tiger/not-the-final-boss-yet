@@ -14,3 +14,6 @@ func setup(item_data : ItemData,quantity : int, rt):
 
 func _on_pressed() -> void:
 	root.confirm_item_use(data)
+
+func _on_mouse_entered() -> void:
+	root.update_info_panel(data)

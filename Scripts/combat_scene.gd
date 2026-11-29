@@ -31,8 +31,16 @@ var battle_status : int
 var enemycount : int
 
 @export_file("*.tscn") var post_battle_scene: String
+@export_file("*.tscn") var end_game_scene: String
+
+var track = preload("res://Audio/BattleTheme1.mp3")
+var final_boss_track = preload("res://Audio/BattleTheme2.mp3")
 
 func _ready() -> void:
+	if PlayerData.encounter_ind != 4:
+		MusicManager.change_music(track)
+	else:
+		MusicManager.change_music(final_boss_track)
 	begin_combat();
 	interface.visible = true
 	interface.root = self
@@ -46,15 +54,18 @@ func cont():
 		interface.visible = false
 		if _pending_deaths > 0:
 			await death_effects_finished
-		SceneLoader.load_scene(post_battle_scene)
+		if PlayerData.encounter_ind != 4:
+			SceneLoader.load_scene(post_battle_scene)
+		else:
+			SceneLoader.load_scene(end_game_scene)
 		return
 	turn_index += 1
-	for i in allies:
-		i.mana += 1
-		if i.mana > 5:
-			i.mana = 5
 	if turn_index > len(all_combatants)-1:
 		turn_index = 0
+		for i in allies:
+			i.mana += 1
+			if i.mana > 5:
+				i.mana = 5
 	assign_turn()
 
 func assign_turn():
@@ -78,8 +89,19 @@ func begin_combat():
 func enemy_action(enemy:Node2D):
 	var randomIndex = randi_range(0,len(enemy.resource.attacks)-1) 
 	var randomAttack = enemy.resource.attacks[randomIndex]
-	var randomTargetIndex = randi_range(0,len(allies)-1)
-	var randomTarget = allies[randomTargetIndex]
+	var list = allies
+	if randomAttack.attack_type == 2:
+		var priority_list = enemies.duplicate()
+		priority_list.erase(all_combatants[turn_index])
+		for i in priority_list:
+			if i.health + i.shield >= i.max_health:
+				priority_list.erase(i)
+		if priority_list.is_empty() == false:
+			list = priority_list
+		else:
+			list = enemies.duplicate()
+	var randomTargetIndex = randi_range(0,len(list)-1)
+	var randomTarget = list[randomTargetIndex]
 	process_attack(randomAttack,randomTarget,enemy)
 
 func generate_enemy(index):
@@ -88,11 +110,11 @@ func generate_enemy(index):
 	var newenemy = load(index.scene).instantiate()
 	new_combatant.add_child(newenemy)
 	new_combatant.position = enemy_pos.position
-	new_combatant.position += Vector2(enemycount*70,enemycount*-5)
+	new_combatant.position += Vector2(enemycount*60,enemycount*-5)
 	var new_display = health_display.instantiate()
 	new_display.z_index = -2
 	self.add_child(new_display)
-	new_display.position = new_combatant.position + Vector2(0,20)
+	new_display.position = new_combatant.position + Vector2(0,15)
 	add_shadow(newenemy)
 	new_combatant.setup(new_display,index,self,newenemy.get_node("AnimatedSprite2D"))
 	enemies.append(new_combatant)
@@ -104,10 +126,15 @@ func generate_ally(index):
 	self.add_child(new_combatant)
 	var newally = load(index.scene).instantiate()
 	new_combatant.add_child(newally)
-	new_combatant.position = player_pos.position + Vector2(-70*len(allies),5)
+	var pos
+	if len(allies) == 1:
+		pos = 70
+	else:
+		pos = -70
+	new_combatant.position = player_pos.position + Vector2(pos,5)
 	var new_display = health_display.instantiate()
 	self.add_child(new_display)
-	new_display.position = new_combatant.position + Vector2(0,20)
+	new_display.position = new_combatant.position + Vector2(0,15)
 	new_combatant.setup(new_display,index,self,newally.get_node("AnimatedSprite2D"))
 	add_shadow(newally)
 	allies.append(new_combatant)
@@ -118,14 +145,15 @@ func generate_player():
 	self.add_child(new_combatant)
 	var newplayer = load(PlayerData.current_slime.scene).instantiate()
 	new_combatant.add_child(newplayer)
-	new_combatant.position = player_pos.position + Vector2(len(allies)*-70,0)
+	new_combatant.position = player_pos.position + Vector2(len(allies)*-60,0)
 	var new_display = health_display.instantiate()
 	self.add_child(new_display)
-	new_display.position = new_combatant.position + Vector2(0,20)
+	new_display.position = new_combatant.position + Vector2(0,15)
 	var slime_resource : CombatantResource = PlayerData.current_slime.duplicate()
 	slime_resource.attacks = PlayerData.equipped_attacks
 	slime_resource.atk += PlayerData.atk_bonus
 	slime_resource.def += PlayerData.def_bonus
+	slime_resource.res += PlayerData.res_bonus
 	new_combatant.setup(new_display,slime_resource,self,newplayer.get_node("AnimatedSprite2D"))
 	add_shadow(newplayer)
 	allies.append(new_combatant)
@@ -136,7 +164,7 @@ func add_shadow(node):
 	new_shadow.texture = shadow_texture
 	node.add_child(new_shadow)
 	new_shadow.position += Vector2(0,-3)
-	new_shadow.z_index = -1
+	new_shadow.z_index = -2
 
 func receive_damage_result(attack,target,damage,fatal):
 	var set_text = attack + " dealt " + str(damage) + " damage to " + target.resource.combatant_name
@@ -153,7 +181,6 @@ func process_death(died):
 		allies.erase(died)
 	elif enemies.has(died):
 		enemies.erase(died)
-	# Remove it now so no later turn can select a dying/freed combatant.
 	var dead_index: int = all_combatants.find(died)
 	if dead_index >= 0:
 		all_combatants.remove_at(dead_index)
@@ -166,6 +193,7 @@ func process_death(died):
 	elif enemies.is_empty():
 		display_queue.append("You win this encounter!")
 		PlayerData.outcome_victory = true
+		PlayerData.gold += PlayerData.enemy_evolution[PlayerData.encounter_ind].gold_reward
 		battle_status = 2
 
 	_pending_deaths += 1
@@ -258,6 +286,7 @@ func _create_death_flakes(sprite: AnimatedSprite2D, material: ShaderMaterial) ->
 	sprite.hide()
 
 func process_attack(resource, target,attacker):
+	interface.clean_attacks()
 	attacker.attack_anim(resource,target)
 	attacker.finished_anim.connect(follow_through_attack)
 	
@@ -269,6 +298,8 @@ func follow_through_attack(resource,target,attacker):
 func process_item_use(resource : ItemData):
 	if resource.health_gain > 0:
 		all_combatants[turn_index].heal(resource.health_gain)
+	if resource.mana_gain > 0:
+		all_combatants[turn_index].restore_mana(resource.mana_gain)
 
 func request_shield():
 	var amount = all_combatants[turn_index].resource.def+1
@@ -276,9 +307,16 @@ func request_shield():
 	var set_text = all_combatants[turn_index].resource.combatant_name + " gained " + str(amount) + " shield"
 	display_queue.append(set_text)
 	interface.Actions.visible = false
-	interface.display_one()
+	interface.display_one() 
 
 func receive_heal_result(combat_name,amount):
 	var set_text = combat_name + " healed for " + str(amount) + " health"
 	display_queue.append(set_text)
+	interface.ready_continue = true
+	interface.display_one()
+
+func receive_mana_result(combat_name,amount):
+	var set_text = combat_name + " restored " + str(amount) + " mana"
+	display_queue.append(set_text)
+	interface.ready_continue = false
 	interface.display_one()

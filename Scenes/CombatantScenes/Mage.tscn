@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cm2n7pamno802"]
+
+[ext_resource type="Texture2D" uid="uid://cb6hs73m7ysvr" path="res://Sprites/Mage-Sheet.png" id="1_fwdty"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq82o"]
+atlas = ExtResource("1_fwdty")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g2g5"]
+atlas = ExtResource("1_fwdty")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdbb6"]
+atlas = ExtResource("1_fwdty")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u1her"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bq82o")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g2g5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdbb6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[node name="Knight" type="Node2D" unique_id=1073877458]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=90073939]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_u1her")
+animation = &"idle"
+autoplay = "idle"

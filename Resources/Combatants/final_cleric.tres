@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="CombatantResource" format=3 uid="uid://bm6m1cfqerf5a"]
+
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_t7e2l"]
+[ext_resource type="Texture2D" uid="uid://dykhqqc1ird37" path="res://Sprites/Heal-Sheet.png" id="2_t7e2l"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_pvlsw"]
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_s5vbc"]
+[ext_resource type="SpriteFrames" uid="uid://e3xenn6i07to" path="res://Resources/Frames/cleric_simple.tres" id="5_t7e2l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grd04"]
+atlas = ExtResource("2_t7e2l")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kj0hd"]
+atlas = ExtResource("2_t7e2l")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wey5o"]
+atlas = ExtResource("2_t7e2l")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g18hp"]
+atlas = ExtResource("2_t7e2l")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k0bbi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grd04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kj0hd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wey5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g18hp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="Resource" id="Resource_c6xry"]
+script = ExtResource("1_t7e2l")
+name = "Sanctuary"
+damage = 10
+attack_type = 2
+fx_frames = SubResource("SpriteFrames_k0bbi")
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"
+
+[resource]
+script = ExtResource("4_s5vbc")
+max_health = 55
+level = 68
+combatant_name = "Sylvan"
+is_enemy = true
+attacks = Array[ExtResource("1_t7e2l")]([SubResource("Resource_c6xry")])
+scene = "uid://binyddd1xthh1"
+simplified_frames = ExtResource("5_t7e2l")
+atk = 6
+def = 8
+res = 8
+metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

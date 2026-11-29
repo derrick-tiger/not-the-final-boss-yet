@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatantResource" format=3 uid="uid://rffkkyrn5531"]
+
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_u5cs8"]
+[ext_resource type="Resource" uid="uid://dulk4hjwpdrme" path="res://Resources/Attacks/healing_cast.tres" id="2_u5cs8"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_7i462"]
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_da8ap"]
+[ext_resource type="SpriteFrames" uid="uid://e3xenn6i07to" path="res://Resources/Frames/cleric_simple.tres" id="5_u5cs8"]
+
+[resource]
+script = ExtResource("4_da8ap")
+max_health = 20
+level = 35
+combatant_name = "Sylvan"
+is_enemy = true
+attacks = Array[ExtResource("1_u5cs8")]([ExtResource("2_u5cs8")])
+scene = "uid://chuaniqhlqxnt"
+simplified_frames = ExtResource("5_u5cs8")
+def = 3
+res = 3
+metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

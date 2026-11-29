@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cgqjheraoytpq"]
+
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="1_u8478"]
+[ext_resource type="Texture2D" uid="uid://cyo1grc547gy3" path="res://Images/Stormcloud.png" id="2_wyokm"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="3_5h21p"]
+[ext_resource type="Resource" uid="uid://byxjql7q1336" path="res://Resources/Attacks/lightning.tres" id="4_5h21p"]
+[ext_resource type="Script" uid="uid://bkxejnuqbv8vr" path="res://card_data.gd" id="4_lbma2"]
+[ext_resource type="Resource" uid="uid://duchxrxpp54ui" path="res://Resources/Combatants/thunder_slime.tres" id="6_lbma2"]
+
+[resource]
+script = ExtResource("4_lbma2")
+card_image = ExtResource("2_wyokm")
+card_name = "Storm cloud"
+slime = ExtResource("6_lbma2")
+moves = Array[ExtResource("3_5h21p")]([ExtResource("4_5h21p")])
+atk_bonus = 1
+res_bonus = 1
+evolutions = Array[String](["uid://d0iv5c6363omf"])
+metadata/_custom_type_script = "uid://bkxejnuqbv8vr"

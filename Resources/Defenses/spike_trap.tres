@@ -34,6 +34,6 @@ animations = [{
 script = ExtResource("1_l2nnv")
 name = "Spikes"
 cost = 10
-p_damage = 2
+p_damage = 3
 frames = SubResource("SpriteFrames_g4v7s")
 metadata/_custom_type_script = "uid://ck8gu3fbvnoq4"

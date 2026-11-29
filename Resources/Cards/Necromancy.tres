@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b5u37vj8momad"]
+
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="1_gtcor"]
+[ext_resource type="Texture2D" uid="uid://qaji47v6nm6e" path="res://Images/Necromancy.png" id="2_fs7pl"]
+[ext_resource type="Resource" uid="uid://ycamsd57ojhy" path="res://Resources/Combatants/undead_slime.tres" id="2_uan14"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="3_uan14"]
+[ext_resource type="Script" uid="uid://bkxejnuqbv8vr" path="res://card_data.gd" id="4_fd82b"]
+[ext_resource type="Resource" uid="uid://b675iagb6qm5q" path="res://Resources/Attacks/revitalize.tres" id="4_uan14"]
+[ext_resource type="Resource" uid="uid://i330uaxl143r" path="res://Resources/Combatants/necro_slime.tres" id="5_gtcor"]
+
+[resource]
+script = ExtResource("4_fd82b")
+card_image = ExtResource("2_fs7pl")
+card_name = "Necromancy"
+slime = ExtResource("5_gtcor")
+moves = Array[ExtResource("3_uan14")]([ExtResource("4_uan14")])
+def_bonus = 2
+atk_bonus = 2
+evolutions = Array[String](["uid://d0iv5c6363omf"])
+ally_list = Array[ExtResource("1_gtcor")]([ExtResource("2_uan14"), null])
+metadata/_custom_type_script = "uid://bkxejnuqbv8vr"

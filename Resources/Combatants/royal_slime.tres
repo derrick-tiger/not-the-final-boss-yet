@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CombatantResource" format=3 uid="uid://dwca7nm7kdq7b"]
+
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_w85ry"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="2_rrau8"]
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="3_4yhvy"]
+
+[resource]
+script = ExtResource("3_4yhvy")
+max_health = 200
+level = 99
+combatant_name = "Royal Slime"
+scene = "uid://txha04xclqih"
+atk = 9
+def = 9
+res = 9
+metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

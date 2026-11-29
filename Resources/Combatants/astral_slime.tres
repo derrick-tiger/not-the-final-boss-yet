@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CombatantResource" format=3 uid="uid://cajsud4it1bgg"]
+
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_av451"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_1n08a"]
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_q26q3"]
+
+[resource]
+script = ExtResource("4_q26q3")
+max_health = 25
+level = 40
+combatant_name = "Astral slime"
+scene = "uid://dq6dcbarcwmba"
+atk = 6
+def = 3
+res = 4
+metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

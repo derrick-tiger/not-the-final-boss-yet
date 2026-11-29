@@ -1,20 +1,64 @@
 [gd_resource type="Resource" script_class="CombatantResource" format=3 uid="uid://ds0w13lwkqlx3"]
 
 [ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_p1hin"]
-[ext_resource type="Resource" uid="uid://cu076kpotmebu" path="res://Resources/Attacks/hero_cut.tres" id="2_8ujqk"]
+[ext_resource type="Texture2D" uid="uid://dcoj2twyewcb2" path="res://Sprites/Redslice-Sheet.png" id="2_p1hin"]
 [ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_enc3j"]
 [ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_c4ra7"]
 [ext_resource type="SpriteFrames" uid="uid://bt5t3p55b7pu4" path="res://Resources/Frames/knight_simple.tres" id="5_6bdhi"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ujqk"]
+atlas = ExtResource("2_p1hin")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enc3j"]
+atlas = ExtResource("2_p1hin")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4ra7"]
+atlas = ExtResource("2_p1hin")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bdhi"]
+atlas = ExtResource("2_p1hin")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ujqk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ujqk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enc3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4ra7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bdhi")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="Resource" id="Resource_1pick"]
+script = ExtResource("1_p1hin")
+name = "Rage cut"
+damage = 7
+fx_frames = SubResource("SpriteFrames_8ujqk")
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"
+
 [resource]
 script = ExtResource("4_c4ra7")
 max_health = 20
-level = 3
-combatant_name = "Knight"
+level = 42
+combatant_name = "Arthur"
 is_enemy = true
-attacks = Array[ExtResource("1_p1hin")]([ExtResource("2_8ujqk")])
+attacks = Array[ExtResource("1_p1hin")]([SubResource("Resource_1pick")])
 scene = "uid://bv5cskpji2mb2"
 simplified_frames = ExtResource("5_6bdhi")
-atk = 3
-def = 3
+atk = 5
+def = 5
+res = 3
 metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CombatantResource" format=3 uid="uid://brvmao4rgh8v"]
+
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_86x8r"]
+[ext_resource type="Resource" uid="uid://myn4ihjfhc2o" path="res://Resources/Attacks/wingbeat.tres" id="2_o6leu"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_5ok0e"]
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_7vnsa"]
+
+[resource]
+script = ExtResource("4_7vnsa")
+max_health = 16
+level = 40
+combatant_name = "Flying Slime"
+attacks = Array[ExtResource("1_86x8r")]([ExtResource("2_o6leu")])
+scene = "uid://f2j4coefy5a4"
+atk = 3
+def = 1
+res = 4
+metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

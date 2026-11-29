@@ -43,7 +43,6 @@ animations = [{
 script = ExtResource("1_2u2gn")
 name = "Lunge"
 damage = 2
-crit_bonus = 1
 mana_cost = 1
 fx_frames = SubResource("SpriteFrames_loea4")
 metadata/_custom_type_script = "uid://cc7krldh2c0lj"

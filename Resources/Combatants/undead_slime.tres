@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CombatantResource" format=3 uid="uid://ycamsd57ojhy"]
+
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_51bgy"]
+[ext_resource type="Resource" uid="uid://dgml23m8ksejs" path="res://Resources/Attacks/zombie_lunge.tres" id="2_51bgy"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_s6i61"]
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_o0x6p"]
+
+[resource]
+script = ExtResource("4_o0x6p")
+max_health = 10
+level = 30
+combatant_name = "Undead Slime"
+attacks = Array[ExtResource("1_51bgy")]([ExtResource("2_51bgy")])
+scene = "uid://bt3qq50ynxnfx"
+atk = 3
+def = 3
+res = 3
+metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

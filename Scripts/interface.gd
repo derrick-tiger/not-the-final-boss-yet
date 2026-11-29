@@ -13,10 +13,14 @@ extends CanvasLayer
 @onready var InventoryGrid : = $InventoryPanel/GridContainer
 @onready var MainPanel : = $Panel
 @onready var mana_label : Label = $Panel/ManaLabel
+@onready var PartyPanel : = $PartyPanel
+@onready var PartyVBox : = $PartyPanel/VBoxContainer
+@onready var InfoLabel : = $InventoryPanel/InfoPanel/InfoLabel
 
 @export var subaction_button : PackedScene
 @export var target_button : PackedScene
 @export var inventory_button : PackedScene
+@export var member_display : PackedScene
 
 var root : Node2D
 
@@ -29,6 +33,7 @@ func update_mana():
 	mana_label.text = "mana : " + str(root.all_combatants[root.turn_index].mana) + "/5"
 
 func display_actions():
+	mana_label.visible = true
 	update_mana()
 	Actions.visible = true
 	DisplayLabel.text = "Select action"
@@ -41,6 +46,8 @@ func display_attacks():
 	DisplayLabel.text = "Select attack"
 	AttacksFlow.visible = true
 	for i in selected_ally.resource.attacks:
+		if i == null:
+			return
 		var new_button = subaction_button.instantiate()
 		new_button.text = i.name
 		new_button.setup_attack(i,self)
@@ -61,7 +68,7 @@ func confirm_observation(target):
 	ResultLabel.text = ""
 	var resource : CombatantResource = target.resource
 	var text =  resource.combatant_name + ", Lvl" + str(resource.level) + "; atk: " + str(resource.atk)
-	text += ", def: " + str(resource.def)
+	text += ", def: " + str(resource.def) + ", res: " + str(resource.res)
 	Targets.visible = false
 	ResultLabel.visible = true
 	var tween = type_text(ResultLabel,text)
@@ -71,29 +78,31 @@ func confirm_observation(target):
 	ready_continue = false
 
 func confirm_target(target):
-	root.process_attack(selected_attack,target,root.all_combatants[root.turn_index])
 	clean_targets()
+	var mana = root.all_combatants[root.turn_index].mana
+	if mana >= selected_attack.mana_cost:
+		root.all_combatants[root.turn_index].mana = root.all_combatants[root.turn_index].mana - selected_attack.mana_cost
+		root.process_attack(selected_attack,target,root.all_combatants[root.turn_index])
+	else:
+		display_actions()
+		return
 	Targets.visible = false
 
 func receive_attack(attack : AttackResource):
 	var combatant = root.all_combatants[root.turn_index]
-	var mana = combatant.mana
-	if mana > attack.mana_cost:
-		combatant.mana -= attack.mana_cost
-	else:
-		return
 	selected_attack = attack
 	clean_attacks()
 	AttacksFlow.visible = false
 	display_targets(true)
 
 func clean_attacks():
+	AttacksFlow.visible = false
 	for i in AttacksFlow.get_children():
 		if i.name != "Return":
 			i.queue_free()
 
 func clean_targets():
-	update_mana()
+	Targets.visible = false
 	for i in Targets.get_children():
 		if i.name != "Cancel":
 			i.queue_free()
@@ -118,6 +127,8 @@ func type_text(label : Label, text: String) -> Tween:
 	return _tween
 
 func display_one():
+	clean_targets()
+	clean_attacks()
 	ResultLabel.visible = true
 	ContinueLabel.visible = false
 	var tween = type_text(ResultLabel,root.display_queue[0])
@@ -128,6 +139,7 @@ func display_one():
 
 func _on_return_pressed() -> void:
 	clean_attacks()
+	clean_targets()
 	AttacksFlow.visible = false
 	display_actions()
 
@@ -170,8 +182,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_cancel_pressed() -> void:
 	clean_targets()
-	Targets.visible = false
-	display_attacks()
+	display_actions()
 
 func _on_item_pressed() -> void:
 	display_inventory()
@@ -185,4 +196,29 @@ func _on_defend_pressed() -> void:
 func _on_observe_pressed() -> void:
 	Actions.visible = false
 	display_targets(false)
+
+func display_party():
+	PartyPanel.visible = true
+	for i in root.allies:
+		var new_display = member_display.instantiate()
+		PartyVBox.add_child(new_display)
+		new_display.setup(i)
+
+func _on_party_button_pressed() -> void:
+	MainPanel.visible = false
+	display_party()
 	
+func _on_party_close_pressed() -> void:
+	MainPanel.visible = true
+	for i in PartyVBox.get_children():
+		i.queue_free()
+	PartyPanel.visible = false
+
+func update_info_panel(item : ItemData):
+	var set_text : String  = ""
+	if item.health_gain > 0:
+		set_text += "restore " + str(item.health_gain) + " health "
+	if item.mana_gain > 0:
+		set_text += "restore " + str(item.mana_gain) + " mana"
+	set_text += "\n(using this will not consume your turn)"
+	InfoLabel.text = set_text

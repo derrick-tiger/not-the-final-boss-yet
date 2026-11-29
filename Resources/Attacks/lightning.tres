@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="AttackResource" format=3 uid="uid://byxjql7q1336"]
+
+[ext_resource type="Texture2D" uid="uid://c1i1hdvgeqdo8" path="res://Sprites/ShockExplode-Sheet.png" id="1_sm6j6"]
+[ext_resource type="Texture2D" uid="uid://cb5bmp6wdpskn" path="res://Sprites/electricball.png" id="2_sm6j6"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="3_w3evn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5s8s"]
+atlas = ExtResource("1_sm6j6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3evn"]
+atlas = ExtResource("1_sm6j6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bofv"]
+atlas = ExtResource("1_sm6j6")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myvqg"]
+atlas = ExtResource("1_sm6j6")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ohs5d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5s8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3evn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bofv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myvqg")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[resource]
+script = ExtResource("3_w3evn")
+name = "lightning"
+damage = 10
+mana_cost = 2
+attack_type = 1
+fx_frames = SubResource("SpriteFrames_ohs5d")
+projectile = ExtResource("2_sm6j6")
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"

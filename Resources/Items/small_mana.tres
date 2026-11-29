@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://2ex785clj5yy"]
+
+[ext_resource type="Texture2D" uid="uid://5qqmfsal57q5" path="res://Sprites/smallmana.png" id="1_aik1u"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="2_farbc"]
+
+[resource]
+script = ExtResource("2_farbc")
+name = "Mana vial"
+mana_gain = 1
+image = ExtResource("1_aik1u")
+metadata/_custom_type_script = "uid://cy8njhqg7lucs"

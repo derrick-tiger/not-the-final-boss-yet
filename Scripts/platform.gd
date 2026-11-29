@@ -32,6 +32,8 @@ func set_defense(set_to:DefenseData):
 
 func _on_click_box_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if build_mode == false:
+			return
 		if root.sell_mode == true:
 			if defense != null:
 				PlayerData.gold += defense.cost
@@ -40,9 +42,9 @@ func _on_click_box_input_event(viewport: Node, event: InputEvent, shape_idx: int
 				defense = null
 				PlayerData.defenses[id] = null
 			return
-		if build_mode == false:
-			return
 		root.confirm_building(self,id)
+
+var sound = preload("res://Audio/8bithit.mp3")
 
 func activate_trap(victim:CombatantResource):
 	var before : int = victim.pretaken_damage
@@ -50,6 +52,7 @@ func activate_trap(victim:CombatantResource):
 	var m_damage = defense.m_damage
 	p_damage -= victim.def
 	m_damage -= victim.res
+	MusicManager.play_sound_effect(sound)
 	if p_damage < 0:
 		p_damage = 0
 	if m_damage < 0:
@@ -67,6 +70,8 @@ func activate_trap(victim:CombatantResource):
 	root.display_damage(victim.combatant_name,final,defense.name)
 
 func deactivate():
+	if animated.sprite_frames == null:
+		return
 	if animated.sprite_frames.has_animation("default"):
 		animated.play("default")
 

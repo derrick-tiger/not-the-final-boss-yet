@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ccnaw53tfgy13"]
+
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="1_v0ugu"]
+[ext_resource type="Texture2D" uid="uid://dm08soaaq6l8x" path="res://Images/ragemode.png" id="2_v0ugu"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="4_f8ers"]
+[ext_resource type="Resource" uid="uid://cdk8mb8ld5xr3" path="res://Resources/Attacks/upheaval.tres" id="4_v0ugu"]
+[ext_resource type="Script" uid="uid://bkxejnuqbv8vr" path="res://card_data.gd" id="6_47co8"]
+[ext_resource type="Resource" uid="uid://d2732kgubbjkt" path="res://Resources/Combatants/rage_slime.tres" id="6_80i4g"]
+
+[resource]
+script = ExtResource("6_47co8")
+card_image = ExtResource("2_v0ugu")
+card_name = "Rage mode"
+slime = ExtResource("6_80i4g")
+moves = Array[ExtResource("4_f8ers")]([ExtResource("4_v0ugu")])
+atk_bonus = 5
+evolutions = Array[String](["uid://d0iv5c6363omf"])
+metadata/_custom_type_script = "uid://bkxejnuqbv8vr"

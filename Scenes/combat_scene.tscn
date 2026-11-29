@@ -15,12 +15,13 @@ health_display = ExtResource("4_vtehv")
 shadow_texture = ExtResource("5_sv7pb")
 combatant_scene = ExtResource("6_cy4jt")
 post_battle_scene = "uid://c3mgoudktpynm"
+end_game_scene = "uid://d03766dfusthe"
 
 [node name="PlayerPos" type="Marker2D" parent="." unique_id=64698728]
-position = Vector2(67, 25)
+position = Vector2(54, 27)
 
 [node name="EnemyPos" type="Marker2D" parent="." unique_id=741778171]
-position = Vector2(-75, -17)
+position = Vector2(-108, -23)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=310168146]
 script = ExtResource("4_7uj85")

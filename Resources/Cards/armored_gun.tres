@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bobxksfvov6nv"]
+
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="1_mdshc"]
+[ext_resource type="Texture2D" uid="uid://dpe2tbdec1fwf" path="res://Images/armoredgun.png" id="2_h5b2v"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="3_1kt5w"]
+[ext_resource type="Resource" uid="uid://c77qt6ec6qm14" path="res://Resources/Attacks/HE_shell.tres" id="4_csnrx"]
+[ext_resource type="Script" uid="uid://bkxejnuqbv8vr" path="res://card_data.gd" id="5_gu6nk"]
+[ext_resource type="Resource" uid="uid://syhia7n1rl4v" path="res://Resources/Combatants/armored_slime.tres" id="6_5hylj"]
+
+[resource]
+script = ExtResource("5_gu6nk")
+card_image = ExtResource("2_h5b2v")
+card_name = "Armored gun"
+slime = ExtResource("6_5hylj")
+moves = Array[ExtResource("3_1kt5w")]([ExtResource("4_csnrx")])
+def_bonus = 3
+evolutions = Array[String](["uid://d0iv5c6363omf"])
+metadata/_custom_type_script = "uid://bkxejnuqbv8vr"

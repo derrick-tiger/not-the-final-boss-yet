@@ -52,16 +52,31 @@ func tween_character():
 	newtween = create_tween()
 	newtween.tween_property(character_holder,"position",original_pos,1.5)
 
+var track = preload("res://Audio/CaveTheme.ogg")
+
 func _ready() -> void:
 	_initialize_card_burn()
-
+	
+	MusicManager.change_music(track)
+	
 	if PlayerData.outcome_victory:
-		queue.append("You won this time.")
-		queue.append("Keep adapting.")
-		queue.append("You won't be the only one getting stronger.")
+		if PlayerData.encounter_ind == 2:
+			queue.append("Evolve further.")
+			queue.append("The adventurer will be back.")
+			queue.append("He will bring more friends this time")
+		elif PlayerData.encounter_ind == 3:
+			queue.append("This is it.")
+			queue.append("It's time to become the final boss.")
+			queue.append("You've come a long way.")
+			queue.append("This will  be your final test.")
+		else:
+			queue.append("You won this time.")
+			queue.append("Keep adapting.")
+			queue.append("You won't be the only one getting stronger.")
 		PlayerData.current_enemies = PlayerData.enemy_evolution[PlayerData.encounter_ind].wave
 		for i in PlayerData.enemy_evolution[PlayerData.encounter_ind].trap_unlocks:
 			PlayerData.unlocked_defenses.append(i)
+		PlayerData.defense_plots += 1
 		play_sequence()
 	else:
 		if PlayerData.encounter_ind == 0:
@@ -102,7 +117,10 @@ func play_sequence():
 		new_card.setup_card(card)
 		new_card.selected.connect(confirm_select)
 	big_label.visible = true
-	type_text(big_label,"Pick one")
+	if PlayerData.encounter_ind != 3:
+		type_text(big_label,"Pick one")
+	else:
+		type_text(big_label, "Pick it.")
 
 func confirm_select(card:CardData,node):
 	if _card_selected:
@@ -120,6 +138,7 @@ func confirm_select(card:CardData,node):
 			PlayerData.equipped_attacks.append(i)
 	PlayerData.atk_bonus += card.atk_bonus
 	PlayerData.def_bonus += card.def_bonus
+	PlayerData.res_bonus += card.res_bonus
 	PlayerData.next_evolution = card.evolutions
 	if !card.ally_list.is_empty():
 		PlayerData.allies = card.ally_list

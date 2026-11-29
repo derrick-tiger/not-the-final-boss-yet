@@ -1,22 +1,22 @@
 [gd_resource type="Resource" script_class="AttackResource" format=3 uid="uid://tsk3m1pijti7"]
 
-[ext_resource type="Texture2D" uid="uid://bosu7wacodla6" path="res://Sprites/blunt.png" id="1_ur3ev"]
+[ext_resource type="Texture2D" uid="uid://74ww53bjc8tk" path="res://Sprites/ArcaneExplode-Sheet.png" id="1_ur3ev"]
 [ext_resource type="Texture2D" uid="uid://djexjfsrsq0xx" path="res://Sprites/arcaneblastl.png" id="2_ur3ev"]
 [ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="3_8260d"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0sq5m"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_b77oe"]
 atlas = ExtResource("1_ur3ev")
 region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wb67l"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8260d"]
 atlas = ExtResource("1_ur3ev")
 region = Rect2(64, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_q3f2m"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogmdb"]
 atlas = ExtResource("1_ur3ev")
 region = Rect2(128, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7qud2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_btv4c"]
 atlas = ExtResource("1_ur3ev")
 region = Rect2(192, 0, 64, 64)
 
@@ -24,16 +24,16 @@ region = Rect2(192, 0, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0sq5m")
+"texture": SubResource("AtlasTexture_b77oe")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wb67l")
+"texture": SubResource("AtlasTexture_8260d")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_q3f2m")
+"texture": SubResource("AtlasTexture_ogmdb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7qud2")
+"texture": SubResource("AtlasTexture_btv4c")
 }],
 "loop": 0,
 "name": &"default",
@@ -43,8 +43,7 @@ animations = [{
 [resource]
 script = ExtResource("3_8260d")
 name = "Arcane blast"
-damage = 5
-crit_bonus = 3
+damage = 4
 mana_cost = 2
 attack_type = 1
 fx_frames = SubResource("SpriteFrames_ohs5d")

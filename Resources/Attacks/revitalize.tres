@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="AttackResource" format=3 uid="uid://b675iagb6qm5q"]
+
+[ext_resource type="Texture2D" uid="uid://dykhqqc1ird37" path="res://Sprites/Heal-Sheet.png" id="1_l033n"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="2_tp0c2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grd04"]
+atlas = ExtResource("1_l033n")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kj0hd"]
+atlas = ExtResource("1_l033n")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wey5o"]
+atlas = ExtResource("1_l033n")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g18hp"]
+atlas = ExtResource("1_l033n")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kj0hd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grd04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kj0hd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wey5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g18hp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[resource]
+script = ExtResource("2_tp0c2")
+name = "Healing cast"
+damage = 10
+mana_cost = 2
+attack_type = 2
+fx_frames = SubResource("SpriteFrames_kj0hd")
+no_projectile = true
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"

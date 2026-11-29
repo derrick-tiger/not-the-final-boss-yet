@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 PlayerData="*uid://ndryltybfous"
 SceneLoader="*res://Scripts/scene_loader.gd"
+MusicManager="*res://Scripts/music_manager.gd"
 
 [display]
 

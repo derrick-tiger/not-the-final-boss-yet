@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="AttackResource" format=3 uid="uid://b07kbd3jcvih1"]
+
+[ext_resource type="Texture2D" uid="uid://fymopoic4g65" path="res://Sprites/StarExplode-Sheet.png" id="1_v2vcd"]
+[ext_resource type="Texture2D" uid="uid://baoqbqplvpvqd" path="res://Sprites/comet.png" id="2_ebxgj"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="3_ixqii"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v420e"]
+atlas = ExtResource("1_v2vcd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqbn7"]
+atlas = ExtResource("1_v2vcd")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nehig"]
+atlas = ExtResource("1_v2vcd")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y0mt"]
+atlas = ExtResource("1_v2vcd")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h604l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v420e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lqbn7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nehig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2y0mt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[resource]
+script = ExtResource("3_ixqii")
+name = "Comet"
+damage = 14
+mana_cost = 3
+attack_type = 1
+fx_frames = SubResource("SpriteFrames_h604l")
+projectile = ExtResource("2_ebxgj")
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"

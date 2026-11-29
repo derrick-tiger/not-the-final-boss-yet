@@ -4,14 +4,15 @@
 [ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="2_m4vh2"]
 [ext_resource type="Texture2D" uid="uid://bo4bsq12nyeml" path="res://Images/Ironskin.png" id="2_omex6"]
 [ext_resource type="Script" uid="uid://bkxejnuqbv8vr" path="res://card_data.gd" id="3_omex6"]
-[ext_resource type="Resource" uid="uid://fkwh4jjgc4cg" path="res://Resources/Combatants/large_slime.tres" id="4_64x13"]
+[ext_resource type="Resource" uid="uid://c06bl7jkla5hh" path="res://Resources/Attacks/heavy_ram.tres" id="4_omex6"]
+[ext_resource type="Resource" uid="uid://yev4pwey2egh" path="res://Resources/Combatants/iron_slime.tres" id="5_m4vh2"]
 
 [resource]
 script = ExtResource("3_omex6")
 card_image = ExtResource("2_omex6")
 card_name = "Iron skin"
-slime = ExtResource("4_64x13")
-description = "Evolve into Iron slime, gain 2 Def"
-moves = Array[ExtResource("2_m4vh2")]([null])
+slime = ExtResource("5_m4vh2")
+moves = Array[ExtResource("2_m4vh2")]([ExtResource("4_omex6")])
 def_bonus = 2
+evolutions = Array[String](["uid://bobxksfvov6nv", "uid://ccnaw53tfgy13"])
 metadata/_custom_type_script = "uid://bkxejnuqbv8vr"

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://t2lplpw8hc8w"]
+
+[ext_resource type="Script" uid="uid://blxuibk3yyvud" path="res://Scripts/member_display.gd" id="1_ox6wv"]
+[ext_resource type="Texture2D" uid="uid://bfuo8svhg8gg4" path="res://Images/Action1.png" id="2_gbdyp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[node name="MemberDisplay" type="Panel" unique_id=459134166]
+custom_minimum_size = Vector2(0, 30)
+offset_right = 140.0
+offset_bottom = 30.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+script = ExtResource("1_ox6wv")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=416708552]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+texture = ExtResource("2_gbdyp")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="." unique_id=960685833]
+custom_maximum_size = Vector2(56, -1)
+layout_mode = 0
+offset_left = 39.0
+offset_top = 2.0
+offset_right = 95.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 4
+text = "f dsfs dfsdfsd fsdf ssd fsd fsdf sdf sfd"
+vertical_alignment = 1
+autowrap_mode = 2

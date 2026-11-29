@@ -2,15 +2,73 @@
 
 [ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="1_cwmq8"]
 [ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="2_cwmq8"]
-[ext_resource type="Resource" uid="uid://bj24kkpnwkxd7" path="res://Resources/Combatants/slime.tres" id="2_ud4tg"]
+[ext_resource type="Texture2D" uid="uid://bosu7wacodla6" path="res://Sprites/blunt.png" id="3_8i67n"]
 [ext_resource type="Texture2D" uid="uid://dhxa1apy1vj03" path="res://Images/Multiplication.png" id="3_cefie"]
 [ext_resource type="Script" uid="uid://bkxejnuqbv8vr" path="res://card_data.gd" id="3_ud4tg"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="4_jtrw5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sq5m"]
+atlas = ExtResource("3_8i67n")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wb67l"]
+atlas = ExtResource("3_8i67n")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3f2m"]
+atlas = ExtResource("3_8i67n")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qud2"]
+atlas = ExtResource("3_8i67n")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md1or"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sq5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wb67l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3f2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qud2")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="Resource" id="Resource_sn1hu"]
+script = ExtResource("2_cwmq8")
+name = "Lunge"
+damage = 2
+mana_cost = 1
+fx_frames = SubResource("SpriteFrames_md1or")
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"
+
+[sub_resource type="Resource" id="Resource_c1vyi"]
+script = ExtResource("1_cwmq8")
+max_health = 10
+level = 6
+combatant_name = "Slime"
+attacks = Array[ExtResource("2_cwmq8")]([SubResource("Resource_sn1hu")])
+scene = "uid://bt3qq50ynxnfx"
+atk = 3
+def = 2
+res = 1
+metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"
 
 [resource]
 script = ExtResource("3_ud4tg")
 card_image = ExtResource("3_cefie")
 card_name = "Multiply"
-description = "Gain ally \"Slime\" ( 2x ), gain 1 atk"
-atk_bonus = 2
-ally_list = Array[ExtResource("1_cwmq8")]([ExtResource("2_ud4tg"), ExtResource("2_ud4tg")])
+atk_bonus = 1
+res_bonus = 1
+evolutions = Array[String](["uid://cbhuajcpmpies", "uid://b3o2eg81nptk6"])
+ally_list = Array[ExtResource("1_cwmq8")]([SubResource("Resource_c1vyi"), SubResource("Resource_c1vyi")])
 metadata/_custom_type_script = "uid://bkxejnuqbv8vr"

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="AttackResource" format=3 uid="uid://b54ekxxmvymrk"]
+
+[ext_resource type="Texture2D" uid="uid://cvouyt6h1wxdu" path="res://Sprites/Cataclysm-Sheet.png" id="1_6nvnd"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="2_nomyh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24cr6"]
+atlas = ExtResource("1_6nvnd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsphe"]
+atlas = ExtResource("1_6nvnd")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho3il"]
+atlas = ExtResource("1_6nvnd")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0an7"]
+atlas = ExtResource("1_6nvnd")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dsphe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24cr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsphe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho3il")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0an7")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
+[resource]
+script = ExtResource("2_nomyh")
+name = "Cataclysm"
+damage = 22
+mana_cost = 2
+attack_type = 1
+fx_frames = SubResource("SpriteFrames_dsphe")
+no_projectile = true
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"

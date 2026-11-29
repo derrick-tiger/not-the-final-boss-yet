@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CombatantResource" format=3 uid="uid://cuu2m2ac24g4c"]
+
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="1_fqd80"]
+[ext_resource type="Texture2D" uid="uid://duiakpuj4o76a" path="res://Sprites/VoidExplode-Sheet.png" id="2_c6xry"]
+[ext_resource type="Texture2D" uid="uid://bmdxo547cqj5h" path="res://Sprites/VoidBomb.png" id="3_4x8xf"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_bg8x8"]
+[ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_4x8xf"]
+[ext_resource type="SpriteFrames" uid="uid://cs3frtso78d38" path="res://Resources/Frames/mage_simple.tres" id="6_c6xry"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8g1u"]
+atlas = ExtResource("2_c6xry")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj2b6"]
+atlas = ExtResource("2_c6xry")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odobx"]
+atlas = ExtResource("2_c6xry")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjexm"]
+atlas = ExtResource("2_c6xry")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sfti7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8g1u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wj2b6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odobx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjexm")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="Resource" id="Resource_du8cl"]
+script = ExtResource("1_fqd80")
+name = "Black hole"
+damage = 20
+attack_type = 1
+fx_frames = SubResource("SpriteFrames_sfti7")
+projectile = ExtResource("3_4x8xf")
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"
+
+[resource]
+script = ExtResource("4_4x8xf")
+max_health = 60
+level = 60
+combatant_name = "Ember"
+is_enemy = true
+attacks = Array[ExtResource("1_fqd80")]([SubResource("Resource_du8cl")])
+scene = "uid://7sfqko1u0gt5"
+simplified_frames = ExtResource("6_c6xry")
+atk = 10
+def = 6
+res = 14
+metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

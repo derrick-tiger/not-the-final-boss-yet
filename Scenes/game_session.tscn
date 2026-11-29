@@ -7,46 +7,60 @@
 [ext_resource type="Resource" uid="uid://ckvfv7sbaednu" path="res://Resources/Attacks/lunge.tres" id="4_lhlgy"]
 [ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="4_mabpb"]
 [ext_resource type="Script" uid="uid://ck8gu3fbvnoq4" path="res://DefenseData.gd" id="5_lqndd"]
-[ext_resource type="Resource" uid="uid://bp3tnu2pqw5b3" path="res://Resources/Attacks/fire_ball.tres" id="5_yfqdd"]
 [ext_resource type="Resource" uid="uid://bj24kkpnwkxd7" path="res://Resources/Combatants/slime.tres" id="6_j1fnm"]
 [ext_resource type="Resource" uid="uid://dxfpbev33ahpw" path="res://Resources/Defenses/spike_trap.tres" id="6_lhlgy"]
-[ext_resource type="Resource" uid="uid://dgfjay7tq42fq" path="res://Resources/Combatants/knight.tres" id="7_lhlgy"]
 [ext_resource type="Resource" uid="uid://cy5assipj8if6" path="res://Resources/Items/small_vial.tres" id="10_lhlgy"]
 [ext_resource type="Script" uid="uid://bcqe6c38vqkou" path="res://enemy_wave_data.gd" id="10_vugo8"]
+[ext_resource type="Resource" uid="uid://2ex785clj5yy" path="res://Resources/Items/small_mana.tres" id="11_5rvoj"]
 [ext_resource type="Resource" uid="uid://k42fo4onvwv0" path="res://Resources/Defenses/lava_pit.tres" id="12_l40vn"]
+[ext_resource type="Resource" uid="uid://dgfjay7tq42fq" path="res://Resources/Combatants/knight.tres" id="14_jk8sx"]
 [ext_resource type="Resource" uid="uid://dyo7dp0ou68la" path="res://Resources/Combatants/blue_knight.tres" id="14_u7g7v"]
+[ext_resource type="Resource" uid="uid://rffkkyrn5531" path="res://Resources/Combatants/cleric.tres" id="15_5rvoj"]
+[ext_resource type="Resource" uid="uid://crap4pyfvfm06" path="res://Resources/Combatants/ice_mage.tres" id="15_dfopw"]
 [ext_resource type="Resource" uid="uid://ds0w13lwkqlx3" path="res://Resources/Combatants/dragon_knight.tres" id="16_hgvi4"]
+[ext_resource type="Resource" uid="uid://dn1ssnnxjkha5" path="res://Resources/Defenses/poison_spikes.tres" id="17_hdsr6"]
 [ext_resource type="Resource" uid="uid://ct2nj8l7o8lxm" path="res://Resources/Combatants/final_knight.tres" id="17_pudfl"]
+[ext_resource type="Resource" uid="uid://d36gsna53wrg8" path="res://Resources/Combatants/mage.tres" id="17_sygox"]
+[ext_resource type="Resource" uid="uid://dkal8a05idcej" path="res://Resources/Defenses/void_trap.tres" id="21_eybvd"]
+[ext_resource type="Resource" uid="uid://cuu2m2ac24g4c" path="res://Resources/Combatants/void_mage.tres" id="22_hdsr6"]
+[ext_resource type="Resource" uid="uid://bm6m1cfqerf5a" path="res://Resources/Combatants/final_cleric.tres" id="23_eybvd"]
 
 [sub_resource type="Resource" id="Resource_lqndd"]
 script = ExtResource("10_vugo8")
-wave = Array[ExtResource("4_krw16")]([ExtResource("7_lhlgy")])
+wave = Array[ExtResource("4_krw16")]([ExtResource("14_jk8sx")])
+gold_reward = 20
 metadata/_custom_type_script = "uid://bcqe6c38vqkou"
 
 [sub_resource type="Resource" id="Resource_v8ig0"]
 script = ExtResource("10_vugo8")
-wave = Array[ExtResource("4_krw16")]([ExtResource("14_u7g7v")])
+wave = Array[ExtResource("4_krw16")]([ExtResource("14_u7g7v"), ExtResource("17_sygox")])
 trap_unlocks = Array[ExtResource("5_lqndd")]([ExtResource("12_l40vn")])
+gold_reward = 60
 metadata/_custom_type_script = "uid://bcqe6c38vqkou"
 
 [sub_resource type="Resource" id="Resource_dfopw"]
 script = ExtResource("10_vugo8")
-wave = Array[ExtResource("4_krw16")]([ExtResource("16_hgvi4")])
+wave = Array[ExtResource("4_krw16")]([ExtResource("16_hgvi4"), ExtResource("15_dfopw"), ExtResource("15_5rvoj")])
+trap_unlocks = Array[ExtResource("5_lqndd")]([ExtResource("17_hdsr6")])
+gold_reward = 80
 metadata/_custom_type_script = "uid://bcqe6c38vqkou"
 
 [sub_resource type="Resource" id="Resource_5rvoj"]
 script = ExtResource("10_vugo8")
-wave = Array[ExtResource("4_krw16")]([ExtResource("17_pudfl")])
+wave = Array[ExtResource("4_krw16")]([ExtResource("17_pudfl"), ExtResource("22_hdsr6"), ExtResource("23_eybvd")])
+trap_unlocks = Array[ExtResource("5_lqndd")]([ExtResource("21_eybvd")])
+gold_reward = 120
 metadata/_custom_type_script = "uid://bcqe6c38vqkou"
 
 [node name="GameSession" type="Node" unique_id=1904851458]
 script = ExtResource("1_script")
 main_menu_scene = ExtResource("2_menu")
-starting_moves = Array[ExtResource("3_pbfqv")]([ExtResource("4_lhlgy"), ExtResource("5_yfqdd")])
+starting_moves = Array[ExtResource("3_pbfqv")]([ExtResource("4_lhlgy")])
 starting_slime = ExtResource("6_j1fnm")
-starting_defenses = Array[ExtResource("5_lqndd")]([ExtResource("6_lhlgy")])
+starting_defenses = Array[ExtResource("5_lqndd")]([ExtResource("6_lhlgy"), ExtResource("12_l40vn"), ExtResource("17_hdsr6"), ExtResource("21_eybvd")])
 starting_evolutions = Array[String](["uid://cv5swgvd24b7a", "uid://vfw4agbjr467"])
 starting_inventory = Dictionary[ExtResource("4_mabpb"), int]({
-ExtResource("10_lhlgy"): 1
+ExtResource("10_lhlgy"): 1,
+ExtResource("11_5rvoj"): 1
 })
 enemy_waves = Array[ExtResource("10_vugo8")]([SubResource("Resource_lqndd"), SubResource("Resource_v8ig0"), SubResource("Resource_dfopw"), SubResource("Resource_5rvoj")])

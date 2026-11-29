@@ -6,10 +6,11 @@
 
 [resource]
 script = ExtResource("3_5vtjd")
-max_health = 10
-level = 3
+max_health = 16
+level = 10
 combatant_name = "Fire slime"
 scene = "uid://cr4thr3ld07ru"
-atk = 4
+atk = 2
 def = 1
+res = 2
 metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

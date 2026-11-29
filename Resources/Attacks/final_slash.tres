@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="AttackResource" format=3 uid="uid://yn5hha43infp"]
+
+[ext_resource type="Texture2D" uid="uid://clj8g10mau51a" path="res://Sprites/Blueslice-Sheet.png" id="1_mq7i8"]
+[ext_resource type="Script" uid="uid://cc7krldh2c0lj" path="res://Scripts/Attack.gd" id="2_ckyyd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufclt"]
+atlas = ExtResource("1_mq7i8")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agol4"]
+atlas = ExtResource("1_mq7i8")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enkvs"]
+atlas = ExtResource("1_mq7i8")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bgax"]
+atlas = ExtResource("1_mq7i8")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sv7pb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufclt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agol4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enkvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bgax")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[resource]
+script = ExtResource("2_ckyyd")
+name = "Final Slash"
+damage = 20
+fx_frames = SubResource("SpriteFrames_sv7pb")
+metadata/_custom_type_script = "uid://cc7krldh2c0lj"
