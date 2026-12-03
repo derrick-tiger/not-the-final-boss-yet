@@ -42,7 +42,7 @@ animations = [{
 [resource]
 script = ExtResource("1_xq8il")
 name = "Singe"
-damage = 4
+damage = 5
 mana_cost = 2
 attack_type = 1
 fx_frames = SubResource("SpriteFrames_fqd80")

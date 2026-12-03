@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dcoj2twyewcb2" path="res://Sprites/Redslice-Sheet.png" id="2_p1hin"]
 [ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_enc3j"]
 [ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_c4ra7"]
-[ext_resource type="SpriteFrames" uid="uid://bt5t3p55b7pu4" path="res://Resources/Frames/knight_simple.tres" id="5_6bdhi"]
+[ext_resource type="SpriteFrames" uid="uid://bc0k5fkhayytw" path="res://Resources/Frames/dragon_knight.tres" id="5_p1hin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ujqk"]
 atlas = ExtResource("2_p1hin")
@@ -57,8 +57,8 @@ combatant_name = "Arthur"
 is_enemy = true
 attacks = Array[ExtResource("1_p1hin")]([SubResource("Resource_1pick")])
 scene = "uid://bv5cskpji2mb2"
-simplified_frames = ExtResource("5_6bdhi")
+simplified_frames = ExtResource("5_p1hin")
 atk = 5
 def = 5
-res = 3
+res = 2
 metadata/_custom_type_script = "uid://dnh8cbo0d0ywu"

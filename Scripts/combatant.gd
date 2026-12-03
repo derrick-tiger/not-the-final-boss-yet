@@ -119,14 +119,14 @@ func add_shield(amount : int):
 	shield += amount
 	display.update_shield(shield)
 
-func heal(amount : int):
+func heal(amount : int, start_next_turn:bool):
 	var before : int = health
 	health += amount
 	if health > max_health:
 		health = max_health
 	var final_amount : int = health-before
 	display.update_health(health)
-	root.receive_heal_result(resource.combatant_name,final_amount)
+	root.receive_heal_result(resource.combatant_name,final_amount,start_next_turn)
 
 func restore_mana(amount : int):
 	var before : int = mana

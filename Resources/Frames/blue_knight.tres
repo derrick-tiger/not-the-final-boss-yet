@@ -1,0 +1,33 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cq8c6irt8au8d"]
+
+[ext_resource type="Texture2D" uid="uid://07pp3g0fi44s" path="res://Sprites/BlueSimplifiedknight-Sheet.png" id="1_mw1pj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47yat"]
+atlas = ExtResource("1_mw1pj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfemj"]
+atlas = ExtResource("1_mw1pj")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47yat")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47yat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfemj")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 3.0
+}]

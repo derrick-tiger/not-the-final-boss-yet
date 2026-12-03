@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bmdxo547cqj5h" path="res://Sprites/VoidBomb.png" id="3_4x8xf"]
 [ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_bg8x8"]
 [ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_4x8xf"]
-[ext_resource type="SpriteFrames" uid="uid://cs3frtso78d38" path="res://Resources/Frames/mage_simple.tres" id="6_c6xry"]
+[ext_resource type="SpriteFrames" uid="uid://bmpq5dacx4cur" path="res://Resources/Frames/void_mage.tres" id="6_c6xry"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h8g1u"]
 atlas = ExtResource("2_c6xry")

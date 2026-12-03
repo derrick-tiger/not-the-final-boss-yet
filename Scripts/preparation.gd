@@ -8,7 +8,7 @@ extends Node2D
 @onready var camera : = $Camera2D
 @onready var gold_label : = $CanvasLayer/Control/MoneyLabel
 @onready var sell_button : = $CanvasLayer/Control/Sell
-
+@onready var shop : = $Shop
 
 @export var platform : PackedScene
 @export var defense_button : PackedScene
@@ -42,16 +42,21 @@ var track = preload("res://Audio/DwarvenMine.mp3")
 func _ready() -> void:
 	MusicManager.change_music(track)
 	gold_label.text = str(PlayerData.gold)
+	shop.setup(self)
 	setup()
-	await get_tree().create_timer(1).timeout
-	notif.visible = true
-	var tween = type_text(notif,"The adventurer is back. prepare defenses.")
-	await tween.finished
-	await get_tree().create_timer(1).timeout
-	tween = create_tween()
-	tween.tween_property(notif,"modulate:a",0.0,0.5)
-	await tween.finished
-	notif.visible = false
+	if PlayerData.encounter_ind <= 1:
+		await get_tree().create_timer(1).timeout
+		notif.visible = true
+		var tween = type_text(notif,"The adventurer is back. prepare defenses.")
+		await tween.finished
+		await get_tree().create_timer(1).timeout
+		var tween2 = type_text(notif,"Click a trap in the bottom right hotbar, then click a platform")
+		await tween2.finished
+		await get_tree().create_timer(1).timeout
+		tween = create_tween()
+		tween.tween_property(notif,"modulate:a",0.0,0.5)
+		await tween.finished
+		notif.visible = false
 
 func setup():
 	if len(PlayerData.defenses) < PlayerData.defense_plots:
@@ -96,9 +101,15 @@ func _process(delta: float) -> void:
 func _on_done_pressed() -> void:
 	SceneLoader.load_scene(dungeon_scene)
 
+func update_gold():
+	gold_label.text = str(PlayerData.gold)
+
 func _on_sell_pressed() -> void:
 	sell_mode = not sell_mode
 	if sell_mode == true:
 		sell_button.text = "Sell mode : on"
 	else:
 		sell_button.text = "Sell mode : off"
+
+func _on_shop_pressed() -> void:
+	shop.visible = true

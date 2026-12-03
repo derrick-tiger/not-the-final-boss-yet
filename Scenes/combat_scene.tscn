@@ -21,7 +21,7 @@ end_game_scene = "uid://d03766dfusthe"
 position = Vector2(54, 27)
 
 [node name="EnemyPos" type="Marker2D" parent="." unique_id=741778171]
-position = Vector2(-108, -23)
+position = Vector2(-59, -30)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=310168146]
 script = ExtResource("4_7uj85")

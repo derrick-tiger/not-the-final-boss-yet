@@ -8,4 +8,5 @@ script = ExtResource("1_m2wkn")
 name = "Heal vial"
 health_gain = 5
 image = ExtResource("1_uvjub")
+cost = 10
 metadata/_custom_type_script = "uid://cy8njhqg7lucs"

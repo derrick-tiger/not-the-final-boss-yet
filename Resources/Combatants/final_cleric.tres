@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dykhqqc1ird37" path="res://Sprites/Heal-Sheet.png" id="2_t7e2l"]
 [ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_pvlsw"]
 [ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_s5vbc"]
-[ext_resource type="SpriteFrames" uid="uid://e3xenn6i07to" path="res://Resources/Frames/cleric_simple.tres" id="5_t7e2l"]
+[ext_resource type="SpriteFrames" uid="uid://b53ws1fkhnwk4" path="res://Resources/Frames/final_cleric.tres" id="5_t7e2l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_grd04"]
 atlas = ExtResource("2_t7e2l")

@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cabb7qw6tls46"]
+
+[ext_resource type="Texture2D" uid="uid://666g7w8n7kfa" path="res://Images/panel.png" id="1_kjfcx"]
+[ext_resource type="Script" uid="uid://c5w6htamad8qe" path="res://Scripts/shop.gd" id="1_lagin"]
+[ext_resource type="PackedScene" uid="uid://d3yjynmdb6bh" path="res://Scenes/shop_control.tscn" id="2_iidq5"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_scroll_arrow"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_handle"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_track"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0, 0, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="Theme" id="Theme_lagin"]
+HScrollBar/icons/decrement = SubResource("ImageTexture_scroll_arrow")
+HScrollBar/icons/decrement_highlight = SubResource("ImageTexture_scroll_arrow")
+HScrollBar/icons/decrement_pressed = SubResource("ImageTexture_scroll_arrow")
+HScrollBar/icons/increment = SubResource("ImageTexture_scroll_arrow")
+HScrollBar/icons/increment_highlight = SubResource("ImageTexture_scroll_arrow")
+HScrollBar/icons/increment_pressed = SubResource("ImageTexture_scroll_arrow")
+HScrollBar/styles/grabber = SubResource("StyleBoxFlat_scroll_handle")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_scroll_handle")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_scroll_handle")
+HScrollBar/styles/scroll = SubResource("StyleBoxFlat_scroll_track")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_scroll_track")
+VScrollBar/icons/decrement = SubResource("ImageTexture_scroll_arrow")
+VScrollBar/icons/decrement_highlight = SubResource("ImageTexture_scroll_arrow")
+VScrollBar/icons/decrement_pressed = SubResource("ImageTexture_scroll_arrow")
+VScrollBar/icons/increment = SubResource("ImageTexture_scroll_arrow")
+VScrollBar/icons/increment_highlight = SubResource("ImageTexture_scroll_arrow")
+VScrollBar/icons/increment_pressed = SubResource("ImageTexture_scroll_arrow")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_scroll_handle")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_scroll_handle")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_scroll_handle")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_scroll_track")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_scroll_track")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lagin"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4qx4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[node name="Shop" type="CanvasLayer" unique_id=1323383991]
+script = ExtResource("1_lagin")
+shop_control = ExtResource("2_iidq5")
+
+[node name="Panel2" type="NinePatchRect" parent="." unique_id=1819612919]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = -47.0
+offset_right = 60.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_kjfcx")
+region_rect = Rect2(0, 0, 28, 30)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel2" unique_id=1078655222]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 108.0
+offset_bottom = 91.0
+theme = SubResource("Theme_lagin")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel2/ScrollContainer" unique_id=1346745718]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InventoryClose" type="Button" parent="Panel2" unique_id=66759115]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -7.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 7.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_lagin")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lagin")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i4qx4")
+text = "X"
+
+[connection signal="pressed" from="Panel2/InventoryClose" to="." method="_on_inventory_close_pressed"]

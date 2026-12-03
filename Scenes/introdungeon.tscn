@@ -65,7 +65,7 @@ color = Color(0.124420725, 0.1479634, 0.22785804, 1)
 [node name="Adventurer" type="AnimatedSprite2D" parent="." unique_id=1458408583]
 position = Vector2(0, -16)
 sprite_frames = ExtResource("3_s7bun")
-animation = &"move"
+animation = &"idle"
 autoplay = "move"
 
 [node name="Shadow" type="Sprite2D" parent="Adventurer" unique_id=277059398]

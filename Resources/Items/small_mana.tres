@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_farbc")
 name = "Mana vial"
-mana_gain = 1
+mana_gain = 2
 image = ExtResource("1_aik1u")
+cost = 10
 metadata/_custom_type_script = "uid://cy8njhqg7lucs"

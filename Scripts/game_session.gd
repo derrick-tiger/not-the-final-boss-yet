@@ -18,6 +18,8 @@ extends Node
 
 @export var starting_allies : Array[CombatantResource]
 
+@export var shop : Array[ItemData]
+
 func _ready() -> void:
 	add_child(main_menu_scene.instantiate())
 	PlayerData.equipped_attacks = starting_moves
@@ -29,3 +31,5 @@ func _ready() -> void:
 	PlayerData.enemy_evolution = enemy_waves
 	PlayerData.current_enemies = enemy_waves[starting_wave].wave
 	PlayerData.allies = starting_allies
+	PlayerData.shop_items = shop
+	PlayerData.save()

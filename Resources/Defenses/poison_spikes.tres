@@ -33,7 +33,7 @@ animations = [{
 [resource]
 script = ExtResource("2_sc4ta")
 name = "Poison spikes"
-cost = 10
+cost = 40
 p_damage = 4
 m_damage = 4
 frames = SubResource("SpriteFrames_g4v7s")

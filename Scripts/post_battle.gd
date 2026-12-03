@@ -76,6 +76,9 @@ func _ready() -> void:
 		PlayerData.current_enemies = PlayerData.enemy_evolution[PlayerData.encounter_ind].wave
 		for i in PlayerData.enemy_evolution[PlayerData.encounter_ind].trap_unlocks:
 			PlayerData.unlocked_defenses.append(i)
+		for i in PlayerData.enemy_evolution[PlayerData.encounter_ind].shop_unlocks:
+			PlayerData.shop_items.append(i)
+		PlayerData.save()
 		PlayerData.defense_plots += 1
 		play_sequence()
 	else:
@@ -85,6 +88,7 @@ func _ready() -> void:
 			queue.append("This time you will come prepared . . .")
 			play_sequence()
 		else:
+			PlayerData.load()
 			queue.append("Retry?")
 			next()
 			await cont
@@ -117,7 +121,7 @@ func play_sequence():
 		new_card.setup_card(card)
 		new_card.selected.connect(confirm_select)
 	big_label.visible = true
-	if PlayerData.encounter_ind != 3:
+	if PlayerData.encounter_ind != 4:
 		type_text(big_label,"Pick one")
 	else:
 		type_text(big_label, "Pick it.")

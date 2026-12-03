@@ -9,6 +9,7 @@ extends Node2D
 @onready var result_panel : = $CanvasLayer/Control/Panel
 @onready var result_label : = $CanvasLayer/Control/Panel/ResultLabel
 @onready var cont_label : = $CanvasLayer/Control/Panel/ContinueLabel
+@onready var speed_button : = $CanvasLayer/Control/Speed
 
 var adventurers : Array[Node2D]
 var adventurer_res : Array[CombatantResource]
@@ -89,6 +90,8 @@ func setup():
 		adventurer_max_index += 1
 
 var move_speed : float = 45
+var base_speed : float = 45
+var enhanced_speed : bool = true
 var x_cap : float = 256
 
 var distanced_moved : Array[float]
@@ -170,3 +173,12 @@ func _physics_process(delta: float) -> void:
 			finished_step(ind)
 			distanced_moved[ind] -= 256
 		ind += 1
+
+func _on_speed_pressed() -> void:
+	if enhanced_speed == true:
+		move_speed = base_speed
+		speed_button.modulate = Color.WHITE
+	else:
+		move_speed = move_speed * 2
+		speed_button.modulate = Color.DIM_GRAY
+	enhanced_speed = not enhanced_speed

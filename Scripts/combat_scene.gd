@@ -54,7 +54,7 @@ func cont():
 		interface.visible = false
 		if _pending_deaths > 0:
 			await death_effects_finished
-		if PlayerData.encounter_ind != 4:
+		if PlayerData.encounter_ind != 4 or battle_status == 1:
 			SceneLoader.load_scene(post_battle_scene)
 		else:
 			SceneLoader.load_scene(end_game_scene)
@@ -110,7 +110,18 @@ func generate_enemy(index):
 	var newenemy = load(index.scene).instantiate()
 	new_combatant.add_child(newenemy)
 	new_combatant.position = enemy_pos.position
-	new_combatant.position += Vector2(enemycount*60,enemycount*-5)
+	var pos
+	var pos2
+	if enemycount == 0:
+		pos = 0
+		pos2 = 0
+	elif enemycount == 1:
+		pos = 60
+		pos2 = -5
+	else:
+		pos = -60
+		pos2 = -5
+	new_combatant.position += Vector2(pos,pos2)
 	var new_display = health_display.instantiate()
 	new_display.z_index = -2
 	self.add_child(new_display)
@@ -128,9 +139,9 @@ func generate_ally(index):
 	new_combatant.add_child(newally)
 	var pos
 	if len(allies) == 1:
-		pos = 70
+		pos = 60
 	else:
-		pos = -70
+		pos = -60
 	new_combatant.position = player_pos.position + Vector2(pos,5)
 	var new_display = health_display.instantiate()
 	self.add_child(new_display)
@@ -193,7 +204,8 @@ func process_death(died):
 	elif enemies.is_empty():
 		display_queue.append("You win this encounter!")
 		PlayerData.outcome_victory = true
-		PlayerData.gold += PlayerData.enemy_evolution[PlayerData.encounter_ind].gold_reward
+		if !len(PlayerData.enemy_evolution) < PlayerData.encounter_ind:
+			PlayerData.gold += PlayerData.enemy_evolution[PlayerData.encounter_ind-1].gold_reward
 		battle_status = 2
 
 	_pending_deaths += 1
@@ -297,7 +309,7 @@ func follow_through_attack(resource,target,attacker):
 
 func process_item_use(resource : ItemData):
 	if resource.health_gain > 0:
-		all_combatants[turn_index].heal(resource.health_gain)
+		all_combatants[turn_index].heal(resource.health_gain,false)
 	if resource.mana_gain > 0:
 		all_combatants[turn_index].restore_mana(resource.mana_gain)
 
@@ -309,10 +321,13 @@ func request_shield():
 	interface.Actions.visible = false
 	interface.display_one() 
 
-func receive_heal_result(combat_name,amount):
+func receive_heal_result(combat_name,amount,start_next_turn : bool = true):
 	var set_text = combat_name + " healed for " + str(amount) + " health"
 	display_queue.append(set_text)
-	interface.ready_continue = true
+	if start_next_turn == true:
+		interface.ready_continue = true
+	else:
+		interface.ready_continue = false
 	interface.display_one()
 
 func receive_mana_result(combat_name,amount):

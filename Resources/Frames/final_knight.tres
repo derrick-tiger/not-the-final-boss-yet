@@ -1,0 +1,33 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cge8ybev84afr"]
+
+[ext_resource type="Texture2D" uid="uid://b6opqfa82y2lw" path="res://Sprites/Finalsimplifiedknight-Sheet.png" id="1_m34hd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssl8x"]
+atlas = ExtResource("1_m34hd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7b6r"]
+atlas = ExtResource("1_m34hd")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssl8x")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssl8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7b6r")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 3.0
+}]

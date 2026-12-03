@@ -4,11 +4,11 @@
 [ext_resource type="Resource" uid="uid://bfubowpqurvlf" path="res://Resources/Attacks/snow_ball.tres" id="2_qp4fb"]
 [ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="3_qhgg3"]
 [ext_resource type="Script" uid="uid://dnh8cbo0d0ywu" path="res://Scripts/combatantresource.gd" id="4_8qkkm"]
-[ext_resource type="SpriteFrames" uid="uid://cs3frtso78d38" path="res://Resources/Frames/mage_simple.tres" id="5_qp4fb"]
+[ext_resource type="SpriteFrames" uid="uid://cakd1v7pr4c6y" path="res://Resources/Frames/ice_mage.tres" id="5_qp4fb"]
 
 [resource]
 script = ExtResource("4_8qkkm")
-max_health = 20
+max_health = 18
 level = 36
 combatant_name = "Ember"
 is_enemy = true

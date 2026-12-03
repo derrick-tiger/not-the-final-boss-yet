@@ -1,0 +1,33 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bc0k5fkhayytw"]
+
+[ext_resource type="Texture2D" uid="uid://b68pwd7sxt08k" path="res://Sprites/Dragonsimplifiedknight-Sheet.png" id="1_ao3br"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edlv0"]
+atlas = ExtResource("1_ao3br")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c741"]
+atlas = ExtResource("1_ao3br")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edlv0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edlv0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c741")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 3.0
+}]

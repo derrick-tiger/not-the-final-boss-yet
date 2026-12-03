@@ -25,10 +25,14 @@ func setup(set_to :DefenseData,mode:bool,rt,identification):
 	root = rt
 	id = identification
 
+var build = preload("res://Audio/craft.ogg")
+var sell = preload("res://Audio/sell.mp3")
+
 func set_defense(set_to:DefenseData):
 	defense = set_to
 	if set_to != null:
 		animated.sprite_frames = set_to.frames
+		MusicManager.play_sound_effect(build)
 
 func _on_click_box_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -36,6 +40,7 @@ func _on_click_box_input_event(viewport: Node, event: InputEvent, shape_idx: int
 			return
 		if root.sell_mode == true:
 			if defense != null:
+				MusicManager.play_sound_effect(sell)
 				PlayerData.gold += defense.cost
 				root.gold_label.text = str(PlayerData.gold)
 				animated.sprite_frames = null

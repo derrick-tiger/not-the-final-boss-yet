@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cq2uocvvcph0c"]
+
+[ext_resource type="Texture2D" uid="uid://8up2j31a6dv8" path="res://Sprites/largemana.png" id="1_jkuge"]
+[ext_resource type="Script" uid="uid://cy8njhqg7lucs" path="res://ItemData.gd" id="2_3ml7x"]
+
+[resource]
+script = ExtResource("2_3ml7x")
+name = "Mana jug"
+health_gain = 10
+mana_gain = 5
+image = ExtResource("1_jkuge")
+cost = 20
+metadata/_custom_type_script = "uid://cy8njhqg7lucs"

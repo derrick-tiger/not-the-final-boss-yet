@@ -8,7 +8,7 @@
 
 [resource]
 script = ExtResource("4_ap4py")
-max_health = 15
+max_health = 12
 level = 8
 combatant_name = "Ember"
 is_enemy = true

@@ -11,17 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://t2lplpw8hc8w" path="res://Scenes/member_display.tscn" id="5_yn1bv"]
 [ext_resource type="Texture2D" uid="uid://c6ul5xsnsncvw" path="res://Images/options.png" id="6_aq0n2"]
 [ext_resource type="Texture2D" uid="uid://c3imp032svst5" path="res://Images/Action4.png" id="6_hbxki"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yn1bv"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
+[ext_resource type="PackedScene" uid="uid://d32fydbc1t1nc" path="res://Scenes/attack_display.tscn" id="6_smfos"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smfos"]
 bg_color = Color(0.7882353, 0.7882353, 0.7882353, 0)
@@ -32,6 +22,17 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34vf0"]
 bg_color = Color(0.7882353, 0.7882353, 0.7882353, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yn1bv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -72,6 +73,60 @@ subaction_button = ExtResource("2_uwsgx")
 target_button = ExtResource("3_r04jc")
 inventory_button = ExtResource("4_hbxki")
 member_display = ExtResource("5_yn1bv")
+attack_display = ExtResource("6_smfos")
+
+[node name="Popup" type="NinePatchRect" parent="." unique_id=1176154606]
+visible = false
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_j00uw")
+region_rect = Rect2(0, 0, 28, 30)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Label" type="RichTextLabel" parent="Popup" unique_id=1731975468]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 3.0
+offset_right = 95.0
+offset_bottom = 83.0
+theme_override_constants/line_separation = 2
+theme_override_font_sizes/normal_font_size = 4
+bbcode_enabled = true
+text = "Before you fight . . .
+here is a rundown of the combat system:
+
+An attack deals [u]physical[/u] damage or [u]magic[/u] damage.
+your [color=cyan]def[/color] reduces physical damage taken
+your [color=violet]res[/color] reduces magical damage taken
+your [color=red]atk[/color] increases outgoing damage
+
+you can always read the stats of your party members or attacks in the party menu"
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="Popup" unique_id=2111552785]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 74.0
+offset_right = 57.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_smfos")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6udp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_34vf0")
+text = "Okay"
 
 [node name="PartyPanel" type="NinePatchRect" parent="." unique_id=1675783786]
 visible = false
@@ -94,7 +149,15 @@ patch_margin_bottom = 4
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PartyPanel" unique_id=474770675]
+[node name="PartyVBox" type="VBoxContainer" parent="PartyPanel" unique_id=474770675]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 104.0
+offset_bottom = 125.0
+
+[node name="AttackVBox" type="VBoxContainer" parent="PartyPanel" unique_id=345166841]
+visible = false
 layout_mode = 0
 offset_left = 8.0
 offset_top = 8.0
@@ -115,6 +178,67 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_g4v7s")
 theme_override_styles/hover = SubResource("StyleBoxFlat_yn1bv")
 text = "X"
+
+[node name="Panel2" type="NinePatchRect" parent="PartyPanel" unique_id=1435802621]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+offset_left = -40.0
+offset_right = -6.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_j00uw")
+region_rect = Rect2(0, 0, 28, 30)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Members" type="Button" parent="PartyPanel/Panel2" unique_id=908677350]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 32.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 5
+theme_override_styles/normal = SubResource("StyleBoxFlat_smfos")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6udp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_34vf0")
+text = "Members"
+
+[node name="Panel3" type="NinePatchRect" parent="PartyPanel" unique_id=1773218327]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+offset_left = -40.0
+offset_top = 20.0
+offset_right = -6.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_j00uw")
+region_rect = Rect2(0, 0, 28, 30)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Attacks" type="Button" parent="PartyPanel/Panel3" unique_id=77693809]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 32.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 5
+theme_override_styles/normal = SubResource("StyleBoxFlat_smfos")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c6udp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_34vf0")
+text = "Attacks"
 
 [node name="InventoryPanel" type="NinePatchRect" parent="." unique_id=1759356011]
 visible = false
@@ -475,7 +599,10 @@ offset_bottom = 8.0
 theme_override_font_sizes/font_size = 6
 text = "Mana : 10/10"
 
+[connection signal="pressed" from="Popup/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="PartyPanel/PartyClose" to="." method="_on_party_close_pressed"]
+[connection signal="pressed" from="PartyPanel/Panel2/Members" to="." method="_on_members_pressed"]
+[connection signal="pressed" from="PartyPanel/Panel3/Attacks" to="." method="_on_attacks_pressed"]
 [connection signal="pressed" from="InventoryPanel/InventoryClose" to="." method="_on_inventory_close_pressed"]
 [connection signal="pressed" from="Panel/Panel3/PartyButton" to="." method="_on_party_button_pressed"]
 [connection signal="pressed" from="Panel/Actions/Attack" to="." method="_on_attack_pressed"]

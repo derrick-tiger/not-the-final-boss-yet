@@ -5,8 +5,23 @@
 [ext_resource type="PackedScene" uid="uid://ght55irapkd2" path="res://Scenes/platform.tscn" id="2_t83ds"]
 [ext_resource type="Texture2D" uid="uid://mab4lobwvkkf" path="res://Sprites/simpleshadow.png" id="3_lt7kh"]
 [ext_resource type="Texture2D" uid="uid://666g7w8n7kfa" path="res://Images/panel.png" id="4_5v1xs"]
+[ext_resource type="Texture2D" uid="uid://6mpmsu1a6xtc" path="res://Images/2xSpeed.png" id="5_203el"]
 [ext_resource type="Texture2D" uid="uid://cyl3dia3i2f37" path="res://Images/Dungeonplatform.png" id="6_5v1xs"]
-[ext_resource type="Script" path="res://Scripts/shake_camera.gd" id="7_shake"]
+[ext_resource type="Script" uid="uid://du6rxsrx5krsm" path="res://Scripts/shake_camera.gd" id="7_shake"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t83ds"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34b4t"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2i2of"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
 
 [node name="Dungeon" type="Node2D" unique_id=1558878320]
 script = ExtResource("1_iqbxe")
@@ -89,15 +104,41 @@ text = "The adventurer returns."
 horizontal_alignment = 1
 autowrap_mode = 1
 
+[node name="Speed" type="Button" parent="CanvasLayer/Control" unique_id=1520057314]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -33.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 33.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_t83ds")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_34b4t")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2i2of")
+icon = ExtResource("5_203el")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Speed" unique_id=1856860798]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 26.0
+offset_right = 37.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 6
+text = "2x speed"
+horizontal_alignment = 1
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1446047055]
 position = Vector2(-30, 0)
 script = ExtResource("7_shake")
 
 [node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=2071817368]
 z_index = -3
-offset_left = -208.0
+offset_left = -213.0
 offset_top = -128.0
-offset_right = 224.0
+offset_right = 219.0
 offset_bottom = 121.0
 mouse_filter = 2
 color = Color(0.124420725, 0.1479634, 0.22785804, 1)
@@ -114,3 +155,5 @@ texture = ExtResource("6_5v1xs")
 [node name="GoldRoom" type="Sprite2D" parent="." unique_id=1453715978]
 position = Vector2(317, 0)
 texture = ExtResource("6_5v1xs")
+
+[connection signal="pressed" from="CanvasLayer/Control/Speed" to="." method="_on_speed_pressed"]

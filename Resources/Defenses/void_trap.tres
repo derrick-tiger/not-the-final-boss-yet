@@ -33,8 +33,8 @@ animations = [{
 [resource]
 script = ExtResource("2_nbc80")
 name = "Void trap"
-cost = 10
-p_damage = 2
-m_damage = 6
+cost = 60
+p_damage = 12
+m_damage = 12
 frames = SubResource("SpriteFrames_g4v7s")
 metadata/_custom_type_script = "uid://ck8gu3fbvnoq4"

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccpgj8g85k252"]
 
 [ext_resource type="Script" uid="uid://b0113blnme1vu" path="res://Scripts/defense_button.gd" id="1_mgrhm"]
+[ext_resource type="Texture2D" uid="uid://666g7w8n7kfa" path="res://Images/panel.png" id="2_64p2r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64p2r"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -23,4 +24,35 @@ toggle_mode = true
 expand_icon = true
 script = ExtResource("1_mgrhm")
 
+[node name="Panel" type="NinePatchRect" parent="." unique_id=1175487695]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+offset_top = -30.0
+offset_right = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_64p2r")
+region_rect = Rect2(0, 0, 28, 30)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Label" type="Label" parent="Panel" unique_id=2068518977]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 46.0
+offset_bottom = 18.0
+theme_override_constants/line_spacing = 2
+theme_override_font_sizes/font_size = 6
+text = "phys damage
+magic damage
+cost"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

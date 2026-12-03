@@ -14,13 +14,16 @@ extends CanvasLayer
 @onready var MainPanel : = $Panel
 @onready var mana_label : Label = $Panel/ManaLabel
 @onready var PartyPanel : = $PartyPanel
-@onready var PartyVBox : = $PartyPanel/VBoxContainer
+@onready var PartyVBox : = $PartyPanel/PartyVBox
+@onready var AttackVBox : = $PartyPanel/AttackVBox
 @onready var InfoLabel : = $InventoryPanel/InfoPanel/InfoLabel
+@onready var pop = $Popup
 
 @export var subaction_button : PackedScene
 @export var target_button : PackedScene
 @export var inventory_button : PackedScene
 @export var member_display : PackedScene
+@export var attack_display : PackedScene
 
 var root : Node2D
 
@@ -31,6 +34,10 @@ var selected_ally : Node2D
 
 func update_mana():
 	mana_label.text = "mana : " + str(root.all_combatants[root.turn_index].mana) + "/5"
+
+func _ready() -> void:
+	if PlayerData.encounter_ind == 0:
+		pop.visible = true
 
 func display_actions():
 	mana_label.visible = true
@@ -151,6 +158,7 @@ func display_inventory():
 		new_button.setup(i,PlayerData.inventory[i],self)
 		InventoryGrid.add_child(new_button)
 
+
 func clean_inventory():
 	for i in InventoryGrid.get_children():
 		i.queue_free()
@@ -203,14 +211,27 @@ func display_party():
 		var new_display = member_display.instantiate()
 		PartyVBox.add_child(new_display)
 		new_display.setup(i)
+	var attack_list : Array[AttackResource]
+	for i in root.allies:
+		for j in i.resource.attacks:
+			if !attack_list.has(j):
+				attack_list.append(j)
+	for i in attack_list:
+		var new_display = attack_display.instantiate()
+		AttackVBox.add_child(new_display)
+		new_display.setup(i)
 
 func _on_party_button_pressed() -> void:
 	MainPanel.visible = false
+	if PartyPanel.visible == true:
+		return
 	display_party()
 	
 func _on_party_close_pressed() -> void:
 	MainPanel.visible = true
 	for i in PartyVBox.get_children():
+		i.queue_free()
+	for i in AttackVBox.get_children():
 		i.queue_free()
 	PartyPanel.visible = false
 
@@ -222,3 +243,14 @@ func update_info_panel(item : ItemData):
 		set_text += "restore " + str(item.mana_gain) + " mana"
 	set_text += "\n(using this will not consume your turn)"
 	InfoLabel.text = set_text
+
+func _on_button_pressed() -> void:
+	pop.visible = false
+
+func _on_members_pressed() -> void:
+	PartyVBox.visible = true
+	AttackVBox.visible = false
+
+func _on_attacks_pressed() -> void:
+	PartyVBox.visible = false
+	AttackVBox.visible = true

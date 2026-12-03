@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://d3yjynmdb6bh"]
+
+[ext_resource type="Script" uid="uid://fbtadqdra135" path="res://Scripts/shop_control.gd" id="1_1kk3w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uoeq"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bym3k"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c7f6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[node name="ShopControl" type="Panel" unique_id=356231308]
+custom_minimum_size = Vector2(0, 24)
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1uoeq")
+script = ExtResource("1_1kk3w")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1248692756]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 22.0
+offset_bottom = 22.0
+
+[node name="Label" type="Label" parent="." unique_id=1393055751]
+custom_minimum_size = Vector2(45, 0)
+custom_maximum_size = Vector2(45, 27)
+layout_mode = 0
+offset_left = 27.0
+offset_top = 4.0
+offset_right = 67.0
+offset_bottom = 20.0
+theme_override_constants/line_spacing = 1
+theme_override_font_sizes/font_size = 4
+text = "fsdfsdfdf"
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=2142961449]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 6.0
+offset_right = 87.0
+offset_bottom = 12.0
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bym3k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4c7f6")
+text = "Buy"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

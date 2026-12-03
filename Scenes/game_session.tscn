@@ -24,6 +24,10 @@
 [ext_resource type="Resource" uid="uid://dkal8a05idcej" path="res://Resources/Defenses/void_trap.tres" id="21_eybvd"]
 [ext_resource type="Resource" uid="uid://cuu2m2ac24g4c" path="res://Resources/Combatants/void_mage.tres" id="22_hdsr6"]
 [ext_resource type="Resource" uid="uid://bm6m1cfqerf5a" path="res://Resources/Combatants/final_cleric.tres" id="23_eybvd"]
+[ext_resource type="Resource" uid="uid://cu8n32in4vas8" path="res://Resources/Items/medium_mana.tres" id="25_duwqq"]
+[ext_resource type="Resource" uid="uid://324yuxd20nx4" path="res://Resources/Items/medium_heal.tres" id="26_axd2v"]
+[ext_resource type="Resource" uid="uid://cq2uocvvcph0c" path="res://Resources/Items/large_mana.tres" id="27_mo6fk"]
+[ext_resource type="Resource" uid="uid://bxvkvvhd12vac" path="res://Resources/Items/large_heal.tres" id="28_x17ag"]
 
 [sub_resource type="Resource" id="Resource_lqndd"]
 script = ExtResource("10_vugo8")
@@ -36,13 +40,15 @@ script = ExtResource("10_vugo8")
 wave = Array[ExtResource("4_krw16")]([ExtResource("14_u7g7v"), ExtResource("17_sygox")])
 trap_unlocks = Array[ExtResource("5_lqndd")]([ExtResource("12_l40vn")])
 gold_reward = 60
+shop_unlocks = Array[ExtResource("4_mabpb")]([ExtResource("25_duwqq"), ExtResource("26_axd2v")])
 metadata/_custom_type_script = "uid://bcqe6c38vqkou"
 
 [sub_resource type="Resource" id="Resource_dfopw"]
 script = ExtResource("10_vugo8")
 wave = Array[ExtResource("4_krw16")]([ExtResource("16_hgvi4"), ExtResource("15_dfopw"), ExtResource("15_5rvoj")])
 trap_unlocks = Array[ExtResource("5_lqndd")]([ExtResource("17_hdsr6")])
-gold_reward = 80
+gold_reward = 120
+shop_unlocks = Array[ExtResource("4_mabpb")]([ExtResource("27_mo6fk"), ExtResource("28_x17ag")])
 metadata/_custom_type_script = "uid://bcqe6c38vqkou"
 
 [sub_resource type="Resource" id="Resource_5rvoj"]
@@ -57,10 +63,11 @@ script = ExtResource("1_script")
 main_menu_scene = ExtResource("2_menu")
 starting_moves = Array[ExtResource("3_pbfqv")]([ExtResource("4_lhlgy")])
 starting_slime = ExtResource("6_j1fnm")
-starting_defenses = Array[ExtResource("5_lqndd")]([ExtResource("6_lhlgy"), ExtResource("12_l40vn"), ExtResource("17_hdsr6"), ExtResource("21_eybvd")])
+starting_defenses = Array[ExtResource("5_lqndd")]([ExtResource("6_lhlgy")])
 starting_evolutions = Array[String](["uid://cv5swgvd24b7a", "uid://vfw4agbjr467"])
 starting_inventory = Dictionary[ExtResource("4_mabpb"), int]({
 ExtResource("10_lhlgy"): 1,
 ExtResource("11_5rvoj"): 1
 })
 enemy_waves = Array[ExtResource("10_vugo8")]([SubResource("Resource_lqndd"), SubResource("Resource_v8ig0"), SubResource("Resource_dfopw"), SubResource("Resource_5rvoj")])
+shop = Array[ExtResource("4_mabpb")]([ExtResource("11_5rvoj"), ExtResource("10_lhlgy")])

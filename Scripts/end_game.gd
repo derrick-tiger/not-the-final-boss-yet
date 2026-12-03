@@ -23,8 +23,9 @@ func next():
 	var text = type_text(main_label,queue[0])
 	queue.pop_at(0)
 	await text.finished
-	if queue.is_empty():
-		tween_character()
+	if len(queue) == 1:
+		var tween = tween_character()
+		await tween.finished
 	await  get_tree().create_timer(0.5).timeout
 	if !queue.is_empty():
 		waiting_label.visible = true
@@ -32,21 +33,23 @@ func next():
 	else:
 		finished.emit()
 
-func tween_character():
+func tween_character() -> Tween:
 	character_holder.visible = true
 	var original_pos : Vector2 = character_holder.position
 	character_holder.position = Vector2(160,260)
 	var newtween : Tween
 	newtween = create_tween()
 	newtween.tween_property(character_holder,"position",original_pos,1.5)
+	return newtween
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	MusicManager.change_music(track)
 	queue.append("and so the adventurers failed to defeat the final boss")
 	queue.append("The king of slimes continued to reign supreme over the dungeon")
-	queue.append("They lost this battle...")
+	queue.append("They lost this battle . . .")
 	queue.append("But somehow they returned.")
+	queue.append("This time they will come prepared . . .")
 	next()
 	await finished
 	await get_tree().create_timer(2).timeout
