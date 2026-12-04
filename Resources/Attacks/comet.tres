@@ -43,7 +43,7 @@ animations = [{
 [resource]
 script = ExtResource("3_ixqii")
 name = "Comet"
-damage = 14
+damage = 12
 mana_cost = 3
 attack_type = 1
 fx_frames = SubResource("SpriteFrames_h604l")

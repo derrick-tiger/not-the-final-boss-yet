@@ -10,7 +10,7 @@ extends Camera2D
 
 # Maximum mouse look distance in world units, measured from the base camera position.
 @export var mouse_offset_enabled: bool = true
-@export var mouse_offset_distance: Vector2 = Vector2(15.0, 10.0)
+@export var mouse_offset_distance: Vector2 = Vector2(10, 8)
 @export_range(0.0, 30.0, 0.1) var mouse_offset_smoothing: float = 8.0
 
 var _mouse_offset := Vector2.ZERO
